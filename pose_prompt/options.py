@@ -53,7 +53,6 @@ EXPRESSIONS = {
     "serious": "with a serious expression",
     "eyes closed": "with eyes closed, calm",
     "tongue": "sticking her tongue out",
-    "cross-eyed": "deliberately cross-eyed, both pupils turned inward toward the bridge of her nose, making a goofy face",
     "eyes rolled back": "with eyes rolled back, showing only the whites",
 }
 
