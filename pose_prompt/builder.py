@@ -76,6 +76,18 @@ POSITIONS = {
 _COUNT_WORDS = {2: "Two", 3: "Three", 4: "Four"}
 
 
+def describe_outfit(v: dict, seed: int = 0) -> str:
+    """ "wearing ..." from outfit_text, or outfit + outfit_color. Empty if none."""
+    text = (v.get("outfit_text") or "").strip().rstrip(".,")
+    if text:
+        return text if text.lower().startswith("wearing ") else f"wearing {text}"
+    outfit = _pick(options.OUTFITS, v.get("outfit"), seed, "outfit")
+    if not outfit:
+        return ""
+    color = _pick(options.OUTFIT_COLORS, v.get("outfit_color"), seed, "outfit_color")
+    return f"wearing {outfit} in {color}" if color else f"wearing {outfit}"
+
+
 def build_person(v: dict, seed: int = 0) -> str:
     """Describe one person, without a final period.
 
@@ -99,6 +111,10 @@ def build_person(v: dict, seed: int = 0) -> str:
         p for i in range(1, expr_count + 1)
         if (p := _pick(options.EXPRESSIONS, v.get(f"expression_{i}"), seed, f"expression_{i}"))
     ])
+
+    outfit = describe_outfit(v, seed)
+    if outfit:
+        subject = f"{subject} {outfit}"
 
     face = _pick(options.FACE_DIRECTIONS, v.get("face_direction"), seed, "face_direction")
     body = _pick(options.BODY_DIRECTIONS, v.get("body_direction"), seed, "body_direction")
@@ -152,7 +168,9 @@ def build_prompt(v: dict, seed: int = 0) -> str:
     return " ".join([_sentence(build_person(v, seed)), *build_scene(v, seed)])
 
 
-def build_multi_prompt(people: list[tuple[str, str]], v: dict, seed: int = 0) -> str:
+def build_multi_prompt(
+    people: list[tuple[str, str]], v: dict, seed: int = 0, distinct_outfits: bool = False
+) -> str:
     """Several people, each with a position, plus camera, lighting and extra.
 
     `people` is a list of (person_text, position_label). position_label is a
@@ -161,6 +179,8 @@ def build_multi_prompt(people: list[tuple[str, str]], v: dict, seed: int = 0) ->
     sentences = []
     if len(people) >= 2:
         sentences.append(f"{_COUNT_WORDS.get(len(people), str(len(people)))} people in the frame.")
+        if distinct_outfits:
+            sentences.append("Each person wears a different outfit.")
     for text, position in people:
         lead = POSITIONS.get(position)
         if lead:

@@ -52,6 +52,12 @@
 
 人物どうしのやりとり（「they are holding hands」など）は `extra` に書いてください。
 
+## 衣装
+
+人物ごとに `outfit`（服の種類）と `outfit_color`（色）を選べます。`outfit_text` に
+「a red plaid shirt and denim shorts」のように書くと、ドロップダウンの代わりにその文が使われます。
+複数人物で2人以上に衣装を指定すると、「Each person wears a different outfit.」が自動で入り、服が似通いにくくなります。
+
 ## プロンプトを確認するには
 
 ComfyUI 標準の「Preview as Text」ノードを追加し、`prompt` 出力をその `source` にもつなぐと、実行時に文が表示されます。

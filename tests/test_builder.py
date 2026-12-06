@@ -74,7 +74,8 @@ class BuildPromptTest(unittest.TestCase):
     def test_labels_are_unique_across_none_random(self):
         for cat in (options.POSES, options.EXPRESSIONS, options.FACE_DIRECTIONS,
                     options.BODY_DIRECTIONS, options.SHOTS, options.ANGLES,
-                    options.LIGHT_POSITIONS, options.LIGHT_QUALITIES):
+                    options.LIGHT_POSITIONS, options.LIGHT_QUALITIES,
+                    options.OUTFITS, options.OUTFIT_COLORS):
             self.assertNotIn("none", cat)
             self.assertNotIn("random", cat)
 
@@ -101,6 +102,28 @@ class MultiPersonTest(unittest.TestCase):
     def test_single_person_no_count_and_no_position(self):
         a = build_person({"gender": "girl"})
         self.assertEqual(build_multi_prompt([(a, "none")], {}), "A girl.")
+
+
+class OutfitTest(unittest.TestCase):
+    def test_outfit_dropdown_and_color(self):
+        v = {"gender": "woman", "outfit": "knit sweater", "outfit_color": "red", "pose_1": "standing"}
+        self.assertEqual(build_person(v), "a woman wearing a knit sweater in red, standing upright")
+
+    def test_outfit_text_overrides(self):
+        v = {"gender": "man", "outfit": "kimono", "outfit_text": "a plaid shirt and denim shorts"}
+        self.assertEqual(build_person(v), "a man wearing a plaid shirt and denim shorts")
+        v["outfit_text"] = "wearing a tuxedo"
+        self.assertEqual(build_person(v), "a man wearing a tuxedo")
+
+    def test_distinct_outfits_sentence(self):
+        a = build_person({"gender": "woman", "outfit": "summer dress", "outfit_color": "white"})
+        b = build_person({"gender": "man", "outfit": "leather jacket"})
+        self.assertEqual(
+            build_multi_prompt([(a, "left"), (b, "right")], {}, distinct_outfits=True),
+            "Two people in the frame. Each person wears a different outfit. "
+            "On the left of the frame, a woman wearing a light summer dress in white. "
+            "On the right of the frame, a man wearing a leather jacket.",
+        )
 
 
 if __name__ == "__main__":

@@ -11,6 +11,7 @@ from .pose_prompt.builder import (
     POSITIONS,
     build_multi_prompt,
     build_person,
+    describe_outfit,
     build_prompt,
     choices,
 )
@@ -65,6 +66,16 @@ def _seed_input(req: dict) -> None:
     })
 
 
+def _outfit_inputs(req: dict) -> None:
+    # Added after seed so workflows saved before this keep their values.
+    req["outfit"] = _combo(options.OUTFITS)
+    req["outfit_color"] = _combo(options.OUTFIT_COLORS)
+    req["outfit_text"] = ("STRING", {
+        "default": "", "multiline": False,
+        "tooltip": "Optional. Overrides the outfit dropdowns. Example: a red plaid shirt and denim shorts",
+    })
+
+
 class PoseExpressionPrompt:
     """One person: pose, expression, face/body direction, camera, lighting."""
 
@@ -83,6 +94,7 @@ class PoseExpressionPrompt:
         _person_inputs(req)
         _scene_inputs(req)
         _seed_input(req)
+        _outfit_inputs(req)
         return {"required": req}
 
     def build(self, seed=0, **kwargs):
@@ -103,11 +115,13 @@ class PoseExpressionPerson:
         req = {}
         _person_inputs(req)
         _seed_input(req)
+        _outfit_inputs(req)
         return {"required": req}
 
     def build(self, seed=0, **kwargs):
         text = build_person(kwargs, seed)
-        return ({"text": text}, text)
+        has_outfit = bool(describe_outfit(kwargs, seed))
+        return ({"text": text, "has_outfit": has_outfit}, text)
 
 
 class MultiPersonPrompt:
@@ -138,11 +152,13 @@ class MultiPersonPrompt:
 
     def build(self, seed=0, **kwargs):
         people = []
+        outfits = 0
         for i in range(1, MAX_PEOPLE + 1):
             person = kwargs.get(f"person_{i}")
             if person:
                 people.append((person["text"], kwargs.get(f"position_{i}", NONE)))
-        return (build_multi_prompt(people, kwargs, seed),)
+                outfits += 1 if person.get("has_outfit") else 0
+        return (build_multi_prompt(people, kwargs, seed, distinct_outfits=outfits >= 2),)
 
 
 NODE_CLASS_MAPPINGS = {

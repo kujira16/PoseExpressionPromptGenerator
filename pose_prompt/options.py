@@ -126,3 +126,32 @@ GENDERS = {
     "boy": ("boy", "his"),
     "person": ("person", "their"),
 }
+
+# Outfit phrases come after "wearing".
+OUTFITS = {
+    "casual": "a casual T-shirt and jeans",
+    "hoodie": "a hoodie and sweatpants",
+    "knit sweater": "a knit sweater",
+    "leather jacket": "a leather jacket",
+    "winter coat": "a long winter coat",
+    "business suit": "a business suit",
+    "blouse and skirt": "a blouse and a pencil skirt",
+    "school uniform": "a school uniform",
+    "sailor uniform": "a sailor-style school uniform",
+    "summer dress": "a light summer dress",
+    "evening gown": "an elegant evening gown",
+    "kimono": "a traditional Japanese kimono",
+    "yukata": "a summer yukata",
+    "sportswear": "athletic sportswear",
+    "lab coat": "a lab coat",
+    "maid outfit": "a maid outfit",
+    "swimsuit": "a swimsuit",
+    "pajamas": "pajamas",
+    "fantasy armor": "fantasy armor",
+}
+
+OUTFIT_COLORS = {
+    "red": "red", "blue": "blue", "navy": "navy blue", "white": "white",
+    "black": "black", "gray": "gray", "green": "green", "yellow": "yellow",
+    "pink": "pink", "purple": "purple", "brown": "brown", "beige": "beige",
+}
