@@ -1,16 +1,19 @@
 # Pose & Expression Prompt（ComfyUI カスタムノード）
 
-ポーズ・表情・顔の向き・体の向き・カメラ・照明をドロップダウンから選ぶと、
+ポーズ・表情・顔と体の向き・衣装・カメラ・照明をドロップダウンから選ぶと、
 自然な英文のプロンプトを出力する ComfyUI 用のカスタムノードです。
+Krea などの自然文に強いモデル向けに作っています。
+
+![1人用ノード](docs/single_person.png)
 
 出力例：
 
-> A young woman, standing upright, smiling gently, her face turned slightly toward the left of the frame, her body facing the camera. Medium shot from a low angle. Soft diffused light coming from the right side of the frame.
+> A young woman with long black hair wearing a light summer dress in white, standing upright and waving one hand, smiling gently, her face turned slightly toward the left of the frame, her body facing the camera. Medium shot from a low angle. Soft diffused light coming from the right side of the frame. A sunny park in the background.
 
 ## インストール
 
 1. ComfyUI を止めます。
-2. このリポジトリを ComfyUI の `custom_nodes` フォルダにダウンロードします。
+2. ComfyUI の `custom_nodes` フォルダにこのリポジトリを入れます。
    ```
    cd ComfyUI/custom_nodes
    git clone https://github.com/kujira16/PoseExpressionPromptGenerator.git
@@ -20,27 +23,71 @@
 
 追加のライブラリは必要ありません。
 
+### 更新するとき
+
+`custom_nodes/PoseExpressionPromptGenerator` フォルダで `git pull` を実行し、ComfyUI を再起動してブラウザを再読み込みします。
+ZIP で入れた場合は、フォルダを新しいものに入れ替えてください。
+
+## サンプルワークフロー
+
+左のサイドバーの「Templates」を開くと、カスタムノードの欄に次の2つが入っています
+（`example_workflows` フォルダの JSON を ComfyUI の画面にドラッグ＆ドロップしても開けます）。
+
+| ファイル | 内容 |
+| --- | --- |
+| `single_person.json` | 1人用ノード → Preview as Text |
+| `two_people.json` | Person ノード2つ → Multi-Person Prompt → Preview as Text |
+
+サンプルは文を確認するためのものです。画像を作るときは、`prompt` 出力をいつもの Krea のワークフローの
+CLIP Text Encode（テキスト入力）につないでください。
+
+## ノード一覧
+
+| ノード名 | 用途 |
+| --- | --- |
+| Pose & Expression Prompt | 1人の画像用。人物・カメラ・照明をまとめて1つのノードで指定します |
+| Pose & Expression Person | 複数人物用の1人分。`person` 出力を Multi-Person Prompt につなぎます |
+| Multi-Person Prompt | Person ノードを最大4人分まとめ、位置・カメラ・照明を加えて1つの文にします |
+
+ノードはキャンバスをダブルクリックして名前で検索すると追加できます（カテゴリは `prompt/pose & expression`）。
+
 ## 使い方
 
-1. ノードを追加：キャンバスをダブルクリックして「Pose & Expression Prompt」を検索します。
-2. 出力 `prompt` を、CLIP Text Encode などのテキスト入力につなぎます。
-3. 各ドロップダウンで選びます。
-   - `none`：その項目は文に入りません。
-   - `random`：seed の値をもとにランダムに選びます。同じ seed なら同じ結果です。
-4. `＋ add pose` / `＋ add expression` / `＋ add light` で項目を増やし、`－ remove …` で減らせます。
-5. `subject` に「a young woman with long black hair」のように書くと、主語を置き換えられます。
-   空なら gender に合わせて「A woman」などになります。
-6. `extra` に書いた文（背景や画風など）は最後に付きます。
+### 共通のルール
 
-左右（left / right）はすべて「画面上の向き」です。
+- `none`：その項目は文に入りません。
+- `random`：`seed` の値をもとにランダムに選びます。同じ `seed` なら同じ結果です。
+  `control after generate` を `fixed` にすると seed が固定され、`randomize` にすると実行のたびに変わります。
+- 左右（left / right）はすべて「画面上の向き」です。
+- `＋ add pose` / `＋ add expression` / `＋ add light` で項目を増やし、`－ remove …` で減らせます
+  （ポーズ最大4、表情最大3、ライト最大3）。
 
-## 選択肢を増やすには
+### 人物
 
-`pose_prompt/options.py` の表に1行追加すると、ドロップダウンに増えます。
+| 欄 | 内容 |
+| --- | --- |
+| `gender` | woman / man / girl / boy / person。her・his・their の使い分けにも使います |
+| `subject` | 主語を自由に書けます（例：a young woman with long black hair）。空なら「A woman」など |
+| `pose_1`〜 | ポーズ。複数選ぶと「standing upright and waving one hand」のようにつながります |
+| `expression_1`〜 | 表情 |
+| `face_direction` / `body_direction` | 顔の向き・体の向き |
+| `outfit` / `outfit_color` | 衣装の種類と色 |
+| `outfit_text` | 衣装を自由に書く欄。書くとドロップダウンの代わりに使われます |
+
+### カメラ・照明・その他
+
+| 欄 | 内容 |
+| --- | --- |
+| `shot` | 写す範囲（close-up、full body など） |
+| `angle` | 撮る高さ・角度（low angle、high angle など） |
+| `light_1_position` / `light_1_quality`〜 | 光の位置と光の質。ライトごとに1文になります |
+| `extra` | 背景や画風など、最後に付け足したい文 |
 
 ## 複数人物
 
-1. 「Pose & Expression Person」を人数分（最大4人）追加し、それぞれポーズや表情を選びます。
+![2人用のつなぎ方](docs/two_people.png)
+
+1. 「Pose & Expression Person」を人数分（最大4人）追加し、それぞれポーズ・表情・衣装を選びます。
 2. 「Multi-Person Prompt」を追加し、各 Person の `person` 出力を `person_1`〜`person_4` につなぎます。
 3. Multi-Person Prompt で、各人物の位置（`position_1`〜`4`：left / center / right / foreground / background / none）と、
    カメラ・照明・`extra` を選びます。カメラと照明は画像全体で共通です。
@@ -48,16 +95,35 @@
 
 出力例：
 
-> Two people in the frame. On the left of the frame, a woman, standing upright and waving one hand, with a big bright smile. On the right of the frame, a man, sitting on a chair, his face turned slightly toward the left of the frame. Full body shot. Warm golden-hour sunlight.
+> Two people in the frame. Each person wears a different outfit. On the left of the frame, a woman wearing a light summer dress in white, standing with hands on hips, with a big bright smile, her body angled three-quarters toward the right of the frame. On the right of the frame, a man wearing a leather jacket in black, leaning against a wall, with a confident smirk, his body angled three-quarters toward the left of the frame. Full body shot from eye level. Warm golden-hour sunlight coming from the front left of the frame at 45 degrees. A city street at sunset.
 
-人物どうしのやりとり（「they are holding hands」など）は `extra` に書いてください。
-
-## 衣装
-
-人物ごとに `outfit`（服の種類）と `outfit_color`（色）を選べます。`outfit_text` に
-「a red plaid shirt and denim shorts」のように書くと、ドロップダウンの代わりにその文が使われます。
-複数人物で2人以上に衣装を指定すると、「Each person wears a different outfit.」が自動で入り、服が似通いにくくなります。
+- 2人以上に衣装を指定すると「Each person wears a different outfit.」が自動で入り、服が似通いにくくなります。
+- 人物どうしのやりとり（「they are holding hands」など）は `extra` に書いてください。
+- Person ノードの `text` 出力からは、その人物だけの文が出ます。
 
 ## プロンプトを確認するには
 
 ComfyUI 標準の「Preview as Text」ノードを追加し、`prompt` 出力をその `source` にもつなぐと、実行時に文が表示されます。
+
+## 困ったとき
+
+| 症状 | 対処 |
+| --- | --- |
+| ノードが検索に出てこない | ComfyUI を再起動したか確認し、起動時のログに `PoseExpressionPromptGenerator` の読み込みエラーがないか見てください |
+| `＋ add` ボタンが出ない、count の数字欄が見えている | ブラウザを再読み込み（Ctrl+Shift+R）してください。ボタンがなくても、`pose_count` などの数字を直接変えれば同じように使えます |
+| 更新後に新しい欄が出ない | 古いノードを削除して追加し直すか、ブラウザを再読み込みしてください |
+
+## 選択肢を増やすには
+
+`pose_prompt/options.py` を開き、該当する表（`POSES`、`EXPRESSIONS`、`OUTFITS` など）に
+`"表示名": "英語のフレーズ",` の形で1行追加し、ComfyUI を再起動します。
+`her` と書いた部分は、gender に合わせて his / their に自動で変わります。
+
+## 開発者向け
+
+文を組み立てる処理は `pose_prompt/builder.py`、ボタンは `web/js/pose_expression_prompt.js` にあります。
+テストは次のコマンドで実行できます。
+
+```
+python -m unittest discover -s tests
+```
