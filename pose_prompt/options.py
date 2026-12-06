@@ -67,6 +67,7 @@ FACE_DIRECTIONS = {
     "looking down": "looking down",
     "head tilted": "her head tilted to one side",
     "looking away": "looking away from the camera",
+    "facing away": "her face turned away from the camera so only the back of her head is visible",
 }
 
 BODY_DIRECTIONS = {
