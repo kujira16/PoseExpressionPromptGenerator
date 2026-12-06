@@ -76,7 +76,7 @@ class BuildPromptTest(unittest.TestCase):
                     options.BODY_DIRECTIONS, options.SHOTS, options.ANGLES,
                     options.LIGHT_POSITIONS, options.LIGHT_QUALITIES,
                     options.OUTFITS, options.OUTFIT_COLORS, options.HAIR_LENGTHS,
-                    options.HAIR_COLORS, options.HAIR_STYLES):
+                    options.HAIR_COLORS, options.HAIR_STYLES, options.MAKEUP):
             self.assertNotIn("none", cat)
             self.assertNotIn("random", cat)
 
@@ -143,6 +143,22 @@ class HairTest(unittest.TestCase):
     def test_style_only(self):
         self.assertEqual(build_person({"gender": "boy", "hair_style": "curly"}), "a boy with curly hair")
         self.assertEqual(build_person({"hair_style": "bun"}), "a woman with hair tied up in a bun")
+
+
+class MakeupTest(unittest.TestCase):
+    def test_makeup_after_hair_and_outfit(self):
+        v = {"hair_length": "long", "hair_color": "brown", "outfit": "summer dress",
+             "makeup": "heavy", "pose_1": "standing"}
+        self.assertEqual(
+            build_person(v),
+            "a woman with long brown hair, wearing a light summer dress, "
+            "with heavy, bold makeup, standing upright",
+        )
+
+    def test_makeup_alone_and_pronoun(self):
+        self.assertEqual(build_person({"makeup": "no makeup"}), "a woman with a bare face and no makeup")
+        self.assertEqual(build_person({"gender": "man", "makeup": "rosy cheeks"}),
+                         "a man with rosy pink blush on his cheeks")
 
 
 if __name__ == "__main__":

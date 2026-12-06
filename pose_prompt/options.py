@@ -207,3 +207,19 @@ HAIR_STYLES = {
     "blunt bangs": ("after", "with blunt bangs"),
     "swept back": ("after", "swept back"),
 }
+
+MAKEUP = {
+    "no makeup": "with a bare face and no makeup",
+    "natural": "with natural, minimal makeup",
+    "light": "with light makeup",
+    "korean style": "with Korean-style dewy makeup",
+    "glamorous": "with glamorous makeup",
+    "heavy": "with heavy, bold makeup",
+    "gyaru": "with gyaru-style makeup, heavy eyeliner and false eyelashes",
+    "smoky eyes": "with smoky eye makeup",
+    "cat-eye": "with winged cat-eye eyeliner",
+    "red lipstick": "with bold red lipstick",
+    "rosy cheeks": "with rosy pink blush on her cheeks",
+    "gothic": "with dark gothic makeup",
+    "stage makeup": "with dramatic stage makeup",
+}

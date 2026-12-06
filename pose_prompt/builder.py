@@ -136,6 +136,10 @@ def build_person(v: dict, seed: int = 0) -> str:
     outfit = describe_outfit(v, seed)
     if outfit:
         subject = f"{subject}, {outfit}" if hair else f"{subject} {outfit}"
+    makeup = _pick(options.MAKEUP, v.get("makeup"), seed, "makeup")
+    if makeup:
+        makeup = re.sub(r"\bher\b", pronoun, makeup)
+        subject = f"{subject}, {makeup}" if (hair or outfit) else f"{subject} {makeup}"
 
     face = _pick(options.FACE_DIRECTIONS, v.get("face_direction"), seed, "face_direction")
     body = _pick(options.BODY_DIRECTIONS, v.get("body_direction"), seed, "body_direction")
