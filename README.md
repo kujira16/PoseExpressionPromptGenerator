@@ -37,3 +37,21 @@
 ## 選択肢を増やすには
 
 `pose_prompt/options.py` の表に1行追加すると、ドロップダウンに増えます。
+
+## 複数人物
+
+1. 「Pose & Expression Person」を人数分（最大4人）追加し、それぞれポーズや表情を選びます。
+2. 「Multi-Person Prompt」を追加し、各 Person の `person` 出力を `person_1`〜`person_4` につなぎます。
+3. Multi-Person Prompt で、各人物の位置（`position_1`〜`4`：left / center / right / foreground / background / none）と、
+   カメラ・照明・`extra` を選びます。カメラと照明は画像全体で共通です。
+4. Multi-Person Prompt の `prompt` 出力を CLIP Text Encode につなぎます。
+
+出力例：
+
+> Two people in the frame. On the left of the frame, a woman, standing upright and waving one hand, with a big bright smile. On the right of the frame, a man, sitting on a chair, his face turned slightly toward the left of the frame. Full body shot. Warm golden-hour sunlight.
+
+人物どうしのやりとり（「they are holding hands」など）は `extra` に書いてください。
+
+## プロンプトを確認するには
+
+ComfyUI 標準の「Preview as Text」ノードを追加し、`prompt` 出力をその `source` にもつなぐと、実行時に文が表示されます。

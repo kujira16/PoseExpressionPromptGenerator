@@ -63,13 +63,24 @@ def _clamp_count(value, maximum: int) -> int:
     return max(1, min(maximum, n))
 
 
-def build_prompt(v: dict, seed: int = 0) -> str:
-    """Build the prompt from widget values.
+MAX_PEOPLE = 4
 
-    `v` holds the node's widget values by name: gender, subject, pose_count,
-    pose_1..pose_N, expression_count, expression_1..N, face_direction,
-    body_direction, shot, angle, light_count, light_1_position,
-    light_1_quality, ..., extra.
+POSITIONS = {
+    "left": "On the left of the frame",
+    "center": "In the center of the frame",
+    "right": "On the right of the frame",
+    "foreground": "In the foreground",
+    "background": "In the background",
+}
+
+_COUNT_WORDS = {2: "Two", 3: "Three", 4: "Four"}
+
+
+def build_person(v: dict, seed: int = 0) -> str:
+    """Describe one person, without a final period.
+
+    Uses gender, subject, pose_count, pose_1..N, expression_count,
+    expression_1..N, face_direction, body_direction.
     """
     noun, pronoun = options.GENDERS.get(v.get("gender", "woman"), options.GENDERS["woman"])
 
@@ -92,19 +103,24 @@ def build_prompt(v: dict, seed: int = 0) -> str:
     face = _pick(options.FACE_DIRECTIONS, v.get("face_direction"), seed, "face_direction")
     body = _pick(options.BODY_DIRECTIONS, v.get("body_direction"), seed, "body_direction")
 
-    person_parts = [subject]
+    rest = []
     if poses:
-        person_parts.append(_join_and(poses))
+        rest.append(_join_and(poses))
     if expressions:
-        person_parts.append(_join_and(expressions))
-    person_parts += [p for p in (face, body) if p]
+        rest.append(_join_and(expressions))
+    rest += [p for p in (face, body) if p]
     # Only the built-in phrases use "her"; the user's subject text is left as typed.
-    person = ", ".join(
-        [person_parts[0]] + [re.sub(r"\bher\b", pronoun, p) for p in person_parts[1:]]
-    )
+    rest = [re.sub(r"\bher\b", pronoun, p) for p in rest]
+    return ", ".join([subject, *rest])
 
-    sentences = [_sentence(person)]
 
+def build_scene(v: dict, seed: int = 0) -> list[str]:
+    """Camera, lighting and extra text as sentences.
+
+    Uses shot, angle, light_count, light_1_position, light_1_quality, ...,
+    extra.
+    """
+    sentences = []
     shot = _pick(options.SHOTS, v.get("shot"), seed, "shot")
     angle = _pick(options.ANGLES, v.get("angle"), seed, "angle")
     if shot and angle:
@@ -128,5 +144,27 @@ def build_prompt(v: dict, seed: int = 0) -> str:
     extra = (v.get("extra") or "").strip()
     if extra:
         sentences.append(_sentence(extra))
+    return sentences
 
-    return " ".join(sentences)
+
+def build_prompt(v: dict, seed: int = 0) -> str:
+    """One person plus camera, lighting and extra text."""
+    return " ".join([_sentence(build_person(v, seed)), *build_scene(v, seed)])
+
+
+def build_multi_prompt(people: list[tuple[str, str]], v: dict, seed: int = 0) -> str:
+    """Several people, each with a position, plus camera, lighting and extra.
+
+    `people` is a list of (person_text, position_label). position_label is a
+    key of POSITIONS or "none".
+    """
+    sentences = []
+    if len(people) >= 2:
+        sentences.append(f"{_COUNT_WORDS.get(len(people), str(len(people)))} people in the frame.")
+    for text, position in people:
+        lead = POSITIONS.get(position)
+        if lead:
+            sentences.append(_sentence(f"{lead}, {text}"))
+        else:
+            sentences.append(_sentence(text))
+    return " ".join([*sentences, *build_scene(v, seed)])

@@ -5,7 +5,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from pose_prompt import options  # noqa: E402
-from pose_prompt.builder import build_prompt, choices  # noqa: E402
+from pose_prompt.builder import build_multi_prompt, build_person, build_prompt, choices  # noqa: E402
 
 
 class BuildPromptTest(unittest.TestCase):
@@ -77,6 +77,30 @@ class BuildPromptTest(unittest.TestCase):
                     options.LIGHT_POSITIONS, options.LIGHT_QUALITIES):
             self.assertNotIn("none", cat)
             self.assertNotIn("random", cat)
+
+
+class MultiPersonTest(unittest.TestCase):
+    def test_two_people_with_positions(self):
+        a = build_person({"gender": "woman", "pose_1": "standing", "expression_1": "big smile"})
+        b = build_person({"gender": "man", "pose_1": "sitting on chair", "body_direction": "three-quarter left"})
+        self.assertEqual(a, "a woman, standing upright, with a big bright smile")
+        out = build_multi_prompt(
+            [(a, "left"), (b, "right")],
+            {"shot": "full body", "light_count": 1, "light_1_quality": "golden hour",
+             "extra": "they are in a park"},
+        )
+        self.assertEqual(
+            out,
+            "Two people in the frame. "
+            "On the left of the frame, a woman, standing upright, with a big bright smile. "
+            "On the right of the frame, a man, sitting on a chair, "
+            "his body angled three-quarters toward the left of the frame. "
+            "Full body shot. Warm golden-hour sunlight. They are in a park.",
+        )
+
+    def test_single_person_no_count_and_no_position(self):
+        a = build_person({"gender": "girl"})
+        self.assertEqual(build_multi_prompt([(a, "none")], {}), "A girl.")
 
 
 if __name__ == "__main__":

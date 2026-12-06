@@ -8,18 +8,26 @@
 
 import { app } from "../../../scripts/app.js";
 
-const NODE_NAME = "PoseExpressionPrompt";
+const POSE_GROUP = { label: "pose", count: "pose_count", max: 4, slot: (i) => [`pose_${i}`] };
+const EXPRESSION_GROUP = {
+  label: "expression",
+  count: "expression_count",
+  max: 3,
+  slot: (i) => [`expression_${i}`],
+};
+const LIGHT_GROUP = {
+  label: "light",
+  count: "light_count",
+  max: 3,
+  slot: (i) => [`light_${i}_position`, `light_${i}_quality`],
+};
 
-const GROUPS = [
-  { label: "pose", count: "pose_count", max: 4, slot: (i) => [`pose_${i}`] },
-  { label: "expression", count: "expression_count", max: 3, slot: (i) => [`expression_${i}`] },
-  {
-    label: "light",
-    count: "light_count",
-    max: 3,
-    slot: (i) => [`light_${i}_position`, `light_${i}_quality`],
-  },
-];
+// Which "+" groups each node has.
+const NODE_GROUPS = {
+  PoseExpressionPrompt: [POSE_GROUP, EXPRESSION_GROUP, LIGHT_GROUP],
+  PoseExpressionPerson: [POSE_GROUP, EXPRESSION_GROUP],
+  MultiPersonPrompt: [LIGHT_GROUP],
+};
 
 function findWidget(node, name) {
   return node.widgets?.find((w) => w.name === name);
@@ -54,7 +62,7 @@ function setWidgetValue(node, widget, value) {
   }
 }
 
-function refresh(node) {
+function refresh(node, GROUPS) {
   for (const group of GROUPS) {
     const countWidget = findWidget(node, group.count);
     if (!countWidget) continue;
@@ -70,7 +78,7 @@ function refresh(node) {
   app.graph?.setDirtyCanvas?.(true, true);
 }
 
-function changeCount(node, group, delta) {
+function changeCount(node, GROUPS, group, delta) {
   const countWidget = findWidget(node, group.count);
   if (!countWidget) return;
   const current = clampCount(group, countWidget.value);
@@ -84,19 +92,19 @@ function changeCount(node, group, delta) {
     }
   }
   setWidgetValue(node, countWidget, next);
-  refresh(node);
+  refresh(node, GROUPS);
 }
 
-function addButtons(node) {
+function addButtons(node, GROUPS) {
   for (const group of GROUPS) {
     const lastSlot = group.slot(group.max).at(-1);
     const anchor = findWidget(node, lastSlot);
     if (!anchor) continue;
 
-    const plus = node.addWidget("button", `＋ add ${group.label}`, null, () => changeCount(node, group, +1), {
+    const plus = node.addWidget("button", `＋ add ${group.label}`, null, () => changeCount(node, GROUPS, group, +1), {
       serialize: false,
     });
-    const minus = node.addWidget("button", `－ remove ${group.label}`, null, () => changeCount(node, group, -1), {
+    const minus = node.addWidget("button", `－ remove ${group.label}`, null, () => changeCount(node, GROUPS, group, -1), {
       serialize: false,
     });
     for (const b of [plus, minus]) b.serialize = false;
@@ -116,23 +124,24 @@ app.registerExtension({
   name: "PoseExpressionPromptGenerator.AddButtons",
 
   async beforeRegisterNodeDef(nodeType, nodeData) {
-    if (nodeData.name !== NODE_NAME) return;
+    const GROUPS = NODE_GROUPS[nodeData.name];
+    if (!GROUPS) return;
 
     const onNodeCreated = nodeType.prototype.onNodeCreated;
     nodeType.prototype.onNodeCreated = function () {
       const result = onNodeCreated?.apply(this, arguments);
-      addButtons(this);
+      addButtons(this, GROUPS);
       for (const group of GROUPS) {
         const countWidget = findWidget(this, group.count);
         if (!countWidget) continue;
         const cb = countWidget.callback;
         countWidget.callback = (...args) => {
           const r = cb?.apply(countWidget, args);
-          refresh(this);
+          refresh(this, GROUPS);
           return r;
         };
       }
-      refresh(this);
+      refresh(this, GROUPS);
       return result;
     };
 
@@ -140,7 +149,7 @@ app.registerExtension({
     nodeType.prototype.onConfigure = function () {
       const result = onConfigure?.apply(this, arguments);
       // Saved workflows restore *_count after creation, so re-apply visibility.
-      requestAnimationFrame(() => refresh(this));
+      requestAnimationFrame(() => refresh(this, GROUPS));
       return result;
     };
   },
