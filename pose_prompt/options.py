@@ -67,7 +67,7 @@ FACE_DIRECTIONS = {
     "looking down": "looking down",
     "head tilted": "her head tilted to one side",
     "looking away": "looking away from the camera",
-    "facing away": "her face turned away from the camera so only the back of her head is visible",
+    "facing away": "her face turned away from the camera and completely hidden, only the back of her head visible",
 }
 
 BODY_DIRECTIONS = {
@@ -76,7 +76,7 @@ BODY_DIRECTIONS = {
     "three-quarter right": "her body angled three-quarters toward the right of the frame",
     "side left": "her body in side view, facing the left side of the frame",
     "side right": "her body in side view, facing the right side of the frame",
-    "back": "seen from behind",
+    "back": "her back turned to the camera, seen from directly behind",
 }
 
 SHOTS = {

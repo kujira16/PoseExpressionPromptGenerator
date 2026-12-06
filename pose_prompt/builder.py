@@ -145,11 +145,21 @@ def build_person(v: dict, seed: int = 0) -> str:
     body = _pick(options.BODY_DIRECTIONS, v.get("body_direction"), seed, "body_direction")
 
     rest = []
+    back_view = body == options.BODY_DIRECTIONS["back"]
+    away = face == options.FACE_DIRECTIONS["facing away"]
+    if back_view or away:
+        # The model weights early words more, and poses like kneeling or
+        # raising arms tend to pull the face into profile. Say the back view
+        # first so it wins.
+        if back_view:
+            subject = f"rear view of {subject}"
+        rest += [p for p in (body, face) if p]
     if poses:
         rest.append(_join_and(poses))
     if expressions:
         rest.append(_join_and(expressions))
-    rest += [p for p in (face, body) if p]
+    if not (back_view or away):
+        rest += [p for p in (face, body) if p]
     # Only the built-in phrases use "her"; the user's subject text is left as typed.
     rest = [re.sub(r"\bher\b", pronoun, p) for p in rest]
     return ", ".join([subject, *rest])

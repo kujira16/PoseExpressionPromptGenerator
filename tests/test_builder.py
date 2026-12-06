@@ -161,5 +161,22 @@ class MakeupTest(unittest.TestCase):
                          "a man with rosy pink blush on his cheeks")
 
 
+class BackViewTest(unittest.TestCase):
+    def test_back_view_comes_first(self):
+        v = {"pose_1": "kneeling", "face_direction": "facing away", "body_direction": "back"}
+        self.assertEqual(
+            build_prompt(v),
+            "Rear view of a woman, her back turned to the camera, seen from directly behind, "
+            "her face turned away from the camera and completely hidden, "
+            "only the back of her head visible, kneeling.",
+        )
+
+    def test_multi_position_with_back_view(self):
+        a = build_person({"gender": "man", "body_direction": "back"})
+        self.assertEqual(build_multi_prompt([(a, "left")], {}),
+                         "On the left of the frame, rear view of a man, his back turned to the camera, "
+                         "seen from directly behind.")
+
+
 if __name__ == "__main__":
     unittest.main()
