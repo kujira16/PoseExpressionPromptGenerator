@@ -1,0 +1,128 @@
+"""Choices shown in the node's dropdowns.
+
+Each category maps a short label (what the dropdown shows) to the English
+phrase that goes into the prompt. "her" is replaced by his/their according to
+the selected gender, so write phrases with "her".
+
+To add a choice, add one line to the matching dict.
+"""
+
+POSES = {
+    "standing": "standing upright",
+    "standing, hands on hips": "standing with hands on hips",
+    "standing, arms crossed": "standing with arms crossed",
+    "leaning on wall": "leaning against a wall",
+    "walking": "walking forward",
+    "running": "running",
+    "jumping": "jumping in the air",
+    "sitting on chair": "sitting on a chair",
+    "sitting on floor": "sitting on the floor",
+    "sitting cross-legged": "sitting cross-legged",
+    "hugging knees": "sitting and hugging knees",
+    "kneeling": "kneeling",
+    "squatting": "squatting",
+    "squat": "in a wide squat with toes pointed out",
+    "lying on back": "lying on back",
+    "lying on side": "lying on side",
+    "lying on stomach": "lying on stomach",
+    "waving": "waving one hand",
+    "peace sign": "making a peace sign",
+    "arms raised": "raising both arms",
+    "stretching": "stretching arms overhead",
+    "hand on chin": "resting chin on hand",
+    "looking back": "looking back over shoulder",
+}
+
+EXPRESSIONS = {
+    "neutral": "with a neutral expression",
+    "gentle smile": "smiling gently",
+    "big smile": "with a big bright smile",
+    "laughing": "laughing with mouth open",
+    "grinning": "grinning mischievously",
+    "angry": "with an angry scowl",
+    "furious": "shouting in fury",
+    "sad": "with a sad expression",
+    "crying": "crying with tears on cheeks",
+    "surprised": "with a surprised expression, eyes wide",
+    "scared": "looking frightened",
+    "embarrassed": "blushing with embarrassment",
+    "pouting": "pouting",
+    "thinking": "with a thoughtful expression",
+    "sleepy": "looking sleepy, eyes half-closed",
+    "confident": "with a confident smirk",
+    "serious": "with a serious expression",
+    "eyes closed": "with eyes closed, calm",
+    "tongue": "sticking her tongue out",
+}
+
+# Left and right are as seen on screen.
+FACE_DIRECTIONS = {
+    "facing camera": "looking directly at the camera",
+    "turned slightly left": "her face turned slightly toward the left of the frame",
+    "turned slightly right": "her face turned slightly toward the right of the frame",
+    "profile left": "her face in profile, facing the left side of the frame",
+    "profile right": "her face in profile, facing the right side of the frame",
+    "looking up": "looking up",
+    "looking down": "looking down",
+    "head tilted": "her head tilted to one side",
+    "looking away": "looking away from the camera",
+}
+
+BODY_DIRECTIONS = {
+    "front": "her body facing the camera",
+    "three-quarter left": "her body angled three-quarters toward the left of the frame",
+    "three-quarter right": "her body angled three-quarters toward the right of the frame",
+    "side left": "her body in side view, facing the left side of the frame",
+    "side right": "her body in side view, facing the right side of the frame",
+    "back": "seen from behind",
+}
+
+SHOTS = {
+    "extreme close-up": "Extreme close-up",
+    "close-up": "Close-up shot of the face",
+    "bust shot": "Bust shot",
+    "medium shot": "Medium shot",
+    "cowboy shot": "Cowboy shot",
+    "full body": "Full body shot",
+    "wide shot": "Wide shot showing the surroundings",
+}
+
+ANGLES = {
+    "eye level": "from eye level",
+    "low angle": "from a low angle",
+    "high angle": "from a high angle",
+    "bird's-eye view": "from directly above",
+    "worm's-eye view": "from ground level, looking up",
+    "dutch angle": "with a tilted dutch angle",
+    "over the shoulder": "from over the shoulder",
+}
+
+LIGHT_POSITIONS = {
+    "front": "coming from the front",
+    "left side": "coming from the left side of the frame",
+    "right side": "coming from the right side of the frame",
+    "front-left 45°": "coming from the front left of the frame at 45 degrees",
+    "front-right 45°": "coming from the front right of the frame at 45 degrees",
+    "backlight": "coming from behind the subject",
+    "top": "coming from directly above",
+    "bottom": "coming from below",
+}
+
+LIGHT_QUALITIES = {
+    "soft": "Soft diffused light",
+    "hard": "Hard light with sharp shadows",
+    "dramatic": "Dramatic high-contrast light",
+    "golden hour": "Warm golden-hour sunlight",
+    "moonlight": "Cool blue moonlight",
+    "neon": "Colorful neon light",
+    "studio": "Bright studio light",
+    "rim light": "Rim light outlining the silhouette",
+}
+
+GENDERS = {
+    "woman": ("woman", "her"),
+    "man": ("man", "his"),
+    "girl": ("girl", "her"),
+    "boy": ("boy", "his"),
+    "person": ("person", "their"),
+}

@@ -1,0 +1,83 @@
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from pose_prompt import options  # noqa: E402
+from pose_prompt.builder import build_prompt, choices  # noqa: E402
+
+
+class BuildPromptTest(unittest.TestCase):
+    def test_full_example(self):
+        v = {
+            "gender": "woman", "subject": "a young woman",
+            "pose_count": 1, "pose_1": "standing",
+            "expression_count": 1, "expression_1": "gentle smile",
+            "face_direction": "turned slightly left", "body_direction": "front",
+            "shot": "medium shot", "angle": "low angle",
+            "light_count": 1, "light_1_position": "right side", "light_1_quality": "soft",
+        }
+        self.assertEqual(
+            build_prompt(v),
+            "A young woman, standing upright, smiling gently, "
+            "her face turned slightly toward the left of the frame, her body facing the camera. "
+            "Medium shot from a low angle. "
+            "Soft diffused light coming from the right side of the frame.",
+        )
+
+    def test_nothing_selected(self):
+        self.assertEqual(build_prompt({"gender": "man"}), "A man.")
+
+    def test_multiple_poses_and_pronoun(self):
+        v = {
+            "gender": "man", "pose_count": 3,
+            "pose_1": "standing", "pose_2": "waving", "pose_3": "looking back",
+            "expression_count": 2, "expression_1": "tongue", "expression_2": "big smile",
+            "body_direction": "side left",
+        }
+        self.assertEqual(
+            build_prompt(v),
+            "A man, standing upright, waving one hand and looking back over shoulder, "
+            "sticking his tongue out and with a big bright smile, "
+            "his body in side view, facing the left side of the frame.",
+        )
+
+    def test_hidden_slots_are_ignored(self):
+        v = {"pose_count": 1, "pose_1": "walking", "pose_2": "running"}
+        self.assertEqual(build_prompt(v), "A woman, walking forward.")
+
+    def test_multiple_lights_and_partial(self):
+        v = {
+            "gender": "person", "light_count": 2,
+            "light_1_position": "backlight", "light_1_quality": "none",
+            "light_2_position": "none", "light_2_quality": "neon",
+            "angle": "high angle", "extra": "city street at night",
+        }
+        self.assertEqual(
+            build_prompt(v),
+            "A person. Shot from a high angle. Light coming from behind the subject. "
+            "Colorful neon light. City street at night.",
+        )
+
+    def test_random_is_reproducible(self):
+        v = {"pose_count": 2, "pose_1": "random", "pose_2": "random", "expression_1": "random"}
+        a = build_prompt(v, seed=42)
+        self.assertEqual(a, build_prompt(v, seed=42))
+        results = {build_prompt(v, seed=s) for s in range(20)}
+        self.assertGreater(len(results), 1)
+        self.assertNotIn("random", a)
+
+    def test_choices_start_with_none_and_random(self):
+        self.assertEqual(choices(options.POSES)[:2], ["none", "random"])
+
+    def test_labels_are_unique_across_none_random(self):
+        for cat in (options.POSES, options.EXPRESSIONS, options.FACE_DIRECTIONS,
+                    options.BODY_DIRECTIONS, options.SHOTS, options.ANGLES,
+                    options.LIGHT_POSITIONS, options.LIGHT_QUALITIES):
+            self.assertNotIn("none", cat)
+            self.assertNotIn("random", cat)
+
+
+if __name__ == "__main__":
+    unittest.main()
