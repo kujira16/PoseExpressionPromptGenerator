@@ -76,6 +76,24 @@ POSITIONS = {
 _COUNT_WORDS = {2: "Two", 3: "Three", 4: "Four"}
 
 
+def describe_hair(v: dict, seed: int = 0) -> str:
+    """ "with long wavy black hair tied in a ponytail". Empty if nothing chosen."""
+    length = _pick(options.HAIR_LENGTHS, v.get("hair_length"), seed, "hair_length")
+    style = _pick(options.HAIR_STYLES, v.get("hair_style"), seed, "hair_style")
+    color = _pick(options.HAIR_COLORS, v.get("hair_color"), seed, "hair_color")
+    if not (length or style or color):
+        return ""
+    words = [length]
+    after = None
+    if style and style[0] == "adj":
+        words.append(style[1])
+    elif style:
+        after = style[1]
+    words += [color, "hair"]
+    text = "with " + " ".join(w for w in words if w)
+    return f"{text} {after}" if after else text
+
+
 def describe_outfit(v: dict, seed: int = 0) -> str:
     """ "wearing ..." from outfit_text, or outfit + outfit_color. Empty if none."""
     text = (v.get("outfit_text") or "").strip().rstrip(".,")
@@ -112,9 +130,12 @@ def build_person(v: dict, seed: int = 0) -> str:
         if (p := _pick(options.EXPRESSIONS, v.get(f"expression_{i}"), seed, f"expression_{i}"))
     ])
 
+    hair = describe_hair(v, seed)
+    if hair:
+        subject = f"{subject} {hair}"
     outfit = describe_outfit(v, seed)
     if outfit:
-        subject = f"{subject} {outfit}"
+        subject = f"{subject}, {outfit}" if hair else f"{subject} {outfit}"
 
     face = _pick(options.FACE_DIRECTIONS, v.get("face_direction"), seed, "face_direction")
     body = _pick(options.BODY_DIRECTIONS, v.get("body_direction"), seed, "body_direction")

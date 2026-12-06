@@ -1,6 +1,6 @@
 # Pose & Expression Prompt（ComfyUI カスタムノード）
 
-ポーズ・表情・顔と体の向き・衣装・カメラ・照明をドロップダウンから選ぶと、
+ポーズ・表情・顔と体の向き・髪・衣装・カメラ・照明をドロップダウンから選ぶと、
 自然な英文のプロンプトを出力する ComfyUI 用のカスタムノードです。
 Krea などの自然文に強いモデル向けに作っています。
 
@@ -73,6 +73,7 @@ CLIP Text Encode（テキスト入力）につないでください。
 | `face_direction` / `body_direction` | 顔の向き・体の向き |
 | `outfit` / `outfit_color` | 衣装の種類と色 |
 | `outfit_text` | 衣装を自由に書く欄。書くとドロップダウンの代わりに使われます |
+| `hair_length` / `hair_style` / `hair_color` | 髪の長さ・髪型・髪色。「with long wavy black hair」「with long blonde hair tied in a ponytail」のようにつながります |
 
 ### カメラ・照明・その他
 

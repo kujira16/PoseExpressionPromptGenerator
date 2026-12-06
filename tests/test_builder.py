@@ -75,7 +75,8 @@ class BuildPromptTest(unittest.TestCase):
         for cat in (options.POSES, options.EXPRESSIONS, options.FACE_DIRECTIONS,
                     options.BODY_DIRECTIONS, options.SHOTS, options.ANGLES,
                     options.LIGHT_POSITIONS, options.LIGHT_QUALITIES,
-                    options.OUTFITS, options.OUTFIT_COLORS):
+                    options.OUTFITS, options.OUTFIT_COLORS, options.HAIR_LENGTHS,
+                    options.HAIR_COLORS, options.HAIR_STYLES):
             self.assertNotIn("none", cat)
             self.assertNotIn("random", cat)
 
@@ -124,6 +125,24 @@ class OutfitTest(unittest.TestCase):
             "On the left of the frame, a woman wearing a light summer dress in white. "
             "On the right of the frame, a man wearing a leather jacket.",
         )
+
+
+class HairTest(unittest.TestCase):
+    def test_all_three(self):
+        v = {"hair_length": "long", "hair_style": "wavy", "hair_color": "black", "pose_1": "standing"}
+        self.assertEqual(build_person(v), "a woman with long wavy black hair, standing upright")
+
+    def test_style_after_and_outfit(self):
+        v = {"hair_length": "long", "hair_style": "ponytail", "hair_color": "blonde",
+             "outfit": "school uniform"}
+        self.assertEqual(
+            build_person(v),
+            "a woman with long blonde hair tied in a ponytail, wearing a school uniform",
+        )
+
+    def test_style_only(self):
+        self.assertEqual(build_person({"gender": "boy", "hair_style": "curly"}), "a boy with curly hair")
+        self.assertEqual(build_person({"hair_style": "bun"}), "a woman with hair tied up in a bun")
 
 
 if __name__ == "__main__":

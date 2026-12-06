@@ -76,6 +76,13 @@ def _outfit_inputs(req: dict) -> None:
     })
 
 
+def _hair_inputs(req: dict) -> None:
+    # Added at the end so workflows saved before this keep their values.
+    req["hair_length"] = _combo(options.HAIR_LENGTHS)
+    req["hair_style"] = _combo(options.HAIR_STYLES)
+    req["hair_color"] = _combo(options.HAIR_COLORS)
+
+
 class PoseExpressionPrompt:
     """One person: pose, expression, face/body direction, camera, lighting."""
 
@@ -95,6 +102,7 @@ class PoseExpressionPrompt:
         _scene_inputs(req)
         _seed_input(req)
         _outfit_inputs(req)
+        _hair_inputs(req)
         return {"required": req}
 
     def build(self, seed=0, **kwargs):
@@ -116,6 +124,7 @@ class PoseExpressionPerson:
         _person_inputs(req)
         _seed_input(req)
         _outfit_inputs(req)
+        _hair_inputs(req)
         return {"required": req}
 
     def build(self, seed=0, **kwargs):

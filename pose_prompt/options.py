@@ -157,3 +157,53 @@ OUTFIT_COLORS = {
     "black": "black", "gray": "gray", "green": "green", "yellow": "yellow",
     "pink": "pink", "purple": "purple", "brown": "brown", "beige": "beige",
 }
+
+HAIR_LENGTHS = {
+    "very short": "very short",
+    "short": "short",
+    "chin-length": "chin-length",
+    "shoulder-length": "shoulder-length",
+    "medium": "medium-length",
+    "long": "long",
+    "very long": "very long, waist-length",
+}
+
+HAIR_COLORS = {
+    "black": "black",
+    "dark brown": "dark brown",
+    "brown": "brown",
+    "light brown": "light brown",
+    "blonde": "blonde",
+    "platinum blonde": "platinum blonde",
+    "red": "red",
+    "auburn": "auburn",
+    "silver": "silver",
+    "white": "white",
+    "gray": "gray",
+    "pink": "pink",
+    "blue": "blue",
+    "purple": "purple",
+    "green": "green",
+}
+
+# ("adj", word) goes before "hair"; ("after", phrase) goes after "hair".
+HAIR_STYLES = {
+    "straight": ("adj", "straight"),
+    "wavy": ("adj", "wavy"),
+    "curly": ("adj", "curly"),
+    "messy": ("adj", "messy"),
+    "ponytail": ("after", "tied in a ponytail"),
+    "high ponytail": ("after", "tied in a high ponytail"),
+    "side ponytail": ("after", "tied in a side ponytail"),
+    "twin tails": ("after", "in twin tails"),
+    "single braid": ("after", "in a single braid"),
+    "twin braids": ("after", "in twin braids"),
+    "bun": ("after", "tied up in a bun"),
+    "double buns": ("after", "in double buns"),
+    "half-up": ("after", "in a half-up style"),
+    "bob cut": ("after", "in a bob cut"),
+    "pixie cut": ("after", "in a pixie cut"),
+    "hime cut": ("after", "in a hime cut with straight bangs"),
+    "blunt bangs": ("after", "with blunt bangs"),
+    "swept back": ("after", "swept back"),
+}
