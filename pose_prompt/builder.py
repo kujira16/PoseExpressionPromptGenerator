@@ -130,6 +130,20 @@ def build_person(v: dict, seed: int = 0) -> str:
         if (p := _pick(options.EXPRESSIONS, v.get(f"expression_{i}"), seed, f"expression_{i}"))
     ])
 
+    face = _pick(options.FACE_DIRECTIONS, v.get("face_direction"), seed, "face_direction")
+    body = _pick(options.BODY_DIRECTIONS, v.get("body_direction"), seed, "body_direction")
+    back_view = body == options.BODY_DIRECTIONS["back"]
+    away = face == options.FACE_DIRECTIONS["facing away"]
+
+    def fix(p: str) -> str:
+        # Only the built-in phrases use "her"; the user's subject text is left as typed.
+        return re.sub(r"\bher\b", pronoun, p)
+
+    # The model weights early words more. Facial expressions come right after
+    # the subject, before hair and clothes, so they are not drowned out.
+    if expressions and not (back_view or away):
+        subject = f"{subject}, {fix(_join_and(expressions))},"
+
     hair = describe_hair(v, seed)
     if hair:
         subject = f"{subject} {hair}"
@@ -138,30 +152,23 @@ def build_person(v: dict, seed: int = 0) -> str:
         subject = f"{subject}, {outfit}" if hair else f"{subject} {outfit}"
     makeup = _pick(options.MAKEUP, v.get("makeup"), seed, "makeup")
     if makeup:
-        makeup = re.sub(r"\bher\b", pronoun, makeup)
-        subject = f"{subject}, {makeup}" if (hair or outfit) else f"{subject} {makeup}"
-
-    face = _pick(options.FACE_DIRECTIONS, v.get("face_direction"), seed, "face_direction")
-    body = _pick(options.BODY_DIRECTIONS, v.get("body_direction"), seed, "body_direction")
+        subject = f"{subject}, {fix(makeup)}" if (hair or outfit) else f"{subject} {fix(makeup)}"
+    subject = subject.rstrip(",")
 
     rest = []
-    back_view = body == options.BODY_DIRECTIONS["back"]
-    away = face == options.FACE_DIRECTIONS["facing away"]
     if back_view or away:
-        # The model weights early words more, and poses like kneeling or
-        # raising arms tend to pull the face into profile. Say the back view
-        # first so it wins.
+        # Poses like kneeling or raising arms tend to pull the face into
+        # profile. Say the back view first so it wins.
         if back_view:
             subject = f"rear view of {subject}"
         rest += [p for p in (body, face) if p]
     if poses:
         rest.append(_join_and(poses))
-    if expressions:
+    if expressions and (back_view or away):
         rest.append(_join_and(expressions))
     if not (back_view or away):
         rest += [p for p in (face, body) if p]
-    # Only the built-in phrases use "her"; the user's subject text is left as typed.
-    rest = [re.sub(r"\bher\b", pronoun, p) for p in rest]
+    rest = [fix(p) for p in rest]
     return ", ".join([subject, *rest])
 
 

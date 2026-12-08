@@ -20,7 +20,7 @@ class BuildPromptTest(unittest.TestCase):
         }
         self.assertEqual(
             build_prompt(v),
-            "A young woman, standing upright, smiling gently, "
+            "A young woman, smiling gently, standing upright, "
             "her face turned slightly toward the left of the frame, her body facing the camera. "
             "Medium shot from a low angle. "
             "Soft diffused light coming from the right side of the frame.",
@@ -38,8 +38,8 @@ class BuildPromptTest(unittest.TestCase):
         }
         self.assertEqual(
             build_prompt(v),
-            "A man, standing upright, waving one hand and looking back over shoulder, "
-            "sticking his tongue out and with a big bright smile, "
+            "A man, sticking his tongue out and with a big bright smile, "
+            "standing upright, waving one hand and looking back over shoulder, "
             "his body in side view, facing the left side of the frame.",
         )
 
@@ -85,7 +85,7 @@ class MultiPersonTest(unittest.TestCase):
     def test_two_people_with_positions(self):
         a = build_person({"gender": "woman", "pose_1": "standing", "expression_1": "big smile"})
         b = build_person({"gender": "man", "pose_1": "sitting on chair", "body_direction": "three-quarter left"})
-        self.assertEqual(a, "a woman, standing upright, with a big bright smile")
+        self.assertEqual(a, "a woman, with a big bright smile, standing upright")
         out = build_multi_prompt(
             [(a, "left"), (b, "right")],
             {"shot": "full body", "light_count": 1, "light_1_quality": "golden hour",
@@ -94,7 +94,7 @@ class MultiPersonTest(unittest.TestCase):
         self.assertEqual(
             out,
             "Two people in the frame. "
-            "On the left of the frame, a woman, standing upright, with a big bright smile. "
+            "On the left of the frame, a woman, with a big bright smile, standing upright. "
             "On the right of the frame, a man, sitting on a chair, "
             "his body angled three-quarters toward the left of the frame. "
             "Full body shot. Warm golden-hour sunlight. They are in a park.",
@@ -176,6 +176,22 @@ class BackViewTest(unittest.TestCase):
         self.assertEqual(build_multi_prompt([(a, "left")], {}),
                          "On the left of the frame, rear view of a man, his back turned to the camera, "
                          "seen from directly behind.")
+
+
+class ExpressionOrderTest(unittest.TestCase):
+    def test_expression_before_hair_and_outfit(self):
+        v = {"expression_1": "big smile", "hair_length": "short", "hair_color": "black",
+             "outfit": "knit sweater", "pose_1": "standing"}
+        self.assertEqual(
+            build_person(v),
+            "a woman, with a big bright smile, with short black hair, "
+            "wearing a knit sweater, standing upright",
+        )
+
+    def test_expression_only_with_outfit(self):
+        v = {"expression_1": "sad", "outfit": "kimono"}
+        self.assertEqual(build_person(v),
+                         "a woman, with a sad expression, wearing a traditional Japanese kimono")
 
 
 if __name__ == "__main__":

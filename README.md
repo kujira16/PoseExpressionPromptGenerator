@@ -8,7 +8,7 @@ Krea などの自然文に強いモデル向けに作っています。
 
 出力例：
 
-> A young woman with long black hair wearing a light summer dress in white, standing upright and waving one hand, smiling gently, her face turned slightly toward the left of the frame, her body facing the camera. Medium shot from a low angle. Soft diffused light coming from the right side of the frame. A sunny park in the background.
+> A young woman with long black hair, smiling gently, wearing a light summer dress in white, standing upright and waving one hand, her face turned slightly toward the left of the frame, her body facing the camera. Medium shot from a low angle. Soft diffused light coming from the right side of the frame. A sunny park in the background.
 
 ## インストール
 
@@ -97,7 +97,7 @@ CLIP Text Encode（テキスト入力）につないでください。
 
 出力例：
 
-> Two people in the frame. Each person wears a different outfit. On the left of the frame, a woman wearing a light summer dress in white, standing with hands on hips, with a big bright smile, her body angled three-quarters toward the right of the frame. On the right of the frame, a man wearing a leather jacket in black, leaning against a wall, with a confident smirk, his body angled three-quarters toward the left of the frame. Full body shot from eye level. Warm golden-hour sunlight coming from the front left of the frame at 45 degrees. A city street at sunset.
+> Two people in the frame. Each person wears a different outfit. On the left of the frame, a woman, with a big bright smile, wearing a light summer dress in white, standing with hands on hips, her body angled three-quarters toward the right of the frame. On the right of the frame, a man, with a confident smirk, wearing a leather jacket in black, leaning against a wall, his body angled three-quarters toward the left of the frame. Full body shot from eye level. Warm golden-hour sunlight coming from the front left of the frame at 45 degrees. A city street at sunset.
 
 - 2人以上に衣装を指定すると「Each person wears a different outfit.」が自動で入り、服が似通いにくくなります。
 - 人物どうしのやりとり（「they are holding hands」など）は `extra` に書いてください。
