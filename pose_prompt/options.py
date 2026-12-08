@@ -54,6 +54,8 @@ EXPRESSIONS = {
     "eyes closed": "with eyes closed, calm",
     "tongue": "sticking her tongue out",
     "eyes wide open": "with her eyes opened as wide as possible, eyelids stretched open, the whites visible all around the irises",
+    "smitten leer": "with a dopey, smitten leer, a loose silly grin, the upper lip stretched long, eyes half-lidded and dreamy",
+    "mouth wide open (tall)": "with her mouth opened wide in a tall vertical oval, jaw dropped all the way down",
     "eyes rolled back": "with eyes rolled back, showing only the whites",
 }
 
