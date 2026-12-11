@@ -243,3 +243,11 @@ GLASSES = {
     "reading glasses": "wearing reading glasses perched low on her nose",
     "sunglasses": "wearing dark sunglasses",
 }
+
+AGES = {
+    "20s": "in her twenties",
+    "30s": "in her thirties",
+    "40s": "in her forties",
+    "50s": "in her fifties",
+    "60s": "in her sixties",
+}

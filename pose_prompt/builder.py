@@ -114,9 +114,15 @@ def build_person(v: dict, seed: int = 0) -> str:
     """
     noun, pronoun = options.GENDERS.get(v.get("gender", "woman"), options.GENDERS["woman"])
 
+    age = _pick(options.AGES, v.get("age"), seed, "age")
     subject = (v.get("subject") or "").strip().rstrip(".,")
     if not subject:
+        if age:
+            # Every age choice is an adult, so girl/boy become woman/man.
+            noun = {"girl": "woman", "boy": "man"}.get(noun, noun)
         subject = f"a {noun}"
+    if age:
+        subject = f"{subject} {re.sub(r'\bher\b', pronoun, age)}"
 
     pose_count = _clamp_count(v.get("pose_count", 1), MAX_POSES)
     poses = _unique([

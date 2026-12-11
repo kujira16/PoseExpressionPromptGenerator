@@ -76,6 +76,7 @@ CLIP Text Encode（テキスト入力）につないでください。
 | `hair_length` / `hair_style` / `hair_color` | 髪の長さ・髪型・髪色。「with long wavy black hair」「with long blonde hair tied in a ponytail」のようにつながります |
 | `makeup` | メイク（no makeup＝すっぴん、natural、heavy＝ケバめ など） |
 | `glasses` | 眼鏡（round frame＝丸いフレーム、thin metal frame＝細いメタルフレーム、rimless＝縁なし など） |
+| `age` | 年齢（20s〜60s）。「a woman in her forties」のように主語の直後に入ります。girl / boy を選んでいても woman / man になります |
 
 ### カメラ・照明・その他
 

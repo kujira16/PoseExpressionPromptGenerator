@@ -77,7 +77,7 @@ class BuildPromptTest(unittest.TestCase):
                     options.LIGHT_POSITIONS, options.LIGHT_QUALITIES,
                     options.OUTFITS, options.OUTFIT_COLORS, options.HAIR_LENGTHS,
                     options.HAIR_COLORS, options.HAIR_STYLES, options.MAKEUP,
-                    options.GLASSES):
+                    options.GLASSES, options.AGES):
             self.assertNotIn("none", cat)
             self.assertNotIn("random", cat)
 
@@ -205,6 +205,17 @@ class GlassesTest(unittest.TestCase):
     def test_glasses_alone_and_pronoun(self):
         self.assertEqual(build_person({"gender": "man", "glasses": "reading glasses"}),
                          "a man wearing reading glasses perched low on his nose")
+
+
+class AgeTest(unittest.TestCase):
+    def test_age_after_noun(self):
+        v = {"age": "40s", "hair_length": "short", "pose_1": "standing"}
+        self.assertEqual(build_person(v), "a woman in her forties with short hair, standing upright")
+
+    def test_age_pronoun_and_girl_becomes_woman(self):
+        self.assertEqual(build_person({"gender": "man", "age": "60s"}), "a man in his sixties")
+        self.assertEqual(build_person({"gender": "girl", "age": "20s"}), "a woman in her twenties")
+        self.assertEqual(build_person({"gender": "person", "age": "30s"}), "a person in their thirties")
 
 
 if __name__ == "__main__":
