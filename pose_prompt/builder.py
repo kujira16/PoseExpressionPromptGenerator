@@ -153,6 +153,10 @@ def build_person(v: dict, seed: int = 0) -> str:
     hair = describe_hair(v, seed)
     if hair:
         subject = f"{subject} {hair}"
+    tan = _pick(options.TANS, v.get("tan"), seed, "tan")
+    if tan:
+        subject = f"{subject}, {tan}" if hair else f"{subject} {tan}"
+        hair = hair or tan  # later parts join with a comma from here on
     outfit = describe_outfit(v, seed)
     if outfit:
         subject = f"{subject}, {outfit}" if hair else f"{subject} {outfit}"

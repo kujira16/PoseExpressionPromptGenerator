@@ -251,3 +251,12 @@ AGES = {
     "50s": "in her fifties",
     "60s": "in her sixties",
 }
+
+# 1 (no tan) to 5 (very dark tan).
+TANS = {
+    "1 fair (no tan)": "with fair, untanned skin",
+    "2 light tan": "with lightly sun-kissed skin",
+    "3 medium tan": "with a healthy golden suntan",
+    "4 deep tan": "with deeply tanned bronze skin",
+    "5 very dark tan": "with very dark, heavily sun-tanned skin",
+}

@@ -77,7 +77,7 @@ class BuildPromptTest(unittest.TestCase):
                     options.LIGHT_POSITIONS, options.LIGHT_QUALITIES,
                     options.OUTFITS, options.OUTFIT_COLORS, options.HAIR_LENGTHS,
                     options.HAIR_COLORS, options.HAIR_STYLES, options.MAKEUP,
-                    options.GLASSES, options.AGES):
+                    options.GLASSES, options.AGES, options.TANS):
             self.assertNotIn("none", cat)
             self.assertNotIn("random", cat)
 
@@ -216,6 +216,17 @@ class AgeTest(unittest.TestCase):
         self.assertEqual(build_person({"gender": "man", "age": "60s"}), "a man in his sixties")
         self.assertEqual(build_person({"gender": "girl", "age": "20s"}), "a woman in her twenties")
         self.assertEqual(build_person({"gender": "person", "age": "30s"}), "a person in their thirties")
+
+
+class TanTest(unittest.TestCase):
+    def test_tan_after_hair_before_outfit(self):
+        v = {"hair_length": "long", "tan": "4 deep tan", "outfit": "swimsuit"}
+        self.assertEqual(build_person(v),
+                         "a woman with long hair, with deeply tanned bronze skin, wearing a swimsuit")
+
+    def test_tan_alone(self):
+        self.assertEqual(build_person({"tan": "1 fair (no tan)", "outfit": "kimono"}),
+                         "a woman with fair, untanned skin, wearing a traditional Japanese kimono")
 
 
 if __name__ == "__main__":
