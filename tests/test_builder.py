@@ -76,7 +76,8 @@ class BuildPromptTest(unittest.TestCase):
                     options.BODY_DIRECTIONS, options.SHOTS, options.ANGLES,
                     options.LIGHT_POSITIONS, options.LIGHT_QUALITIES,
                     options.OUTFITS, options.OUTFIT_COLORS, options.HAIR_LENGTHS,
-                    options.HAIR_COLORS, options.HAIR_STYLES, options.MAKEUP):
+                    options.HAIR_COLORS, options.HAIR_STYLES, options.MAKEUP,
+                    options.GLASSES):
             self.assertNotIn("none", cat)
             self.assertNotIn("random", cat)
 
@@ -192,6 +193,18 @@ class ExpressionOrderTest(unittest.TestCase):
         v = {"expression_1": "sad", "outfit": "kimono"}
         self.assertEqual(build_person(v),
                          "a woman, with a sad expression, wearing a traditional Japanese kimono")
+
+
+class GlassesTest(unittest.TestCase):
+    def test_glasses_after_outfit(self):
+        v = {"hair_length": "short", "outfit": "knit sweater", "glasses": "round frame", "pose_1": "standing"}
+        self.assertEqual(build_person(v),
+                         "a woman with short hair, wearing a knit sweater, "
+                         "wearing round-framed glasses, standing upright")
+
+    def test_glasses_alone_and_pronoun(self):
+        self.assertEqual(build_person({"gender": "man", "glasses": "reading glasses"}),
+                         "a man wearing reading glasses perched low on his nose")
 
 
 if __name__ == "__main__":

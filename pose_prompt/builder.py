@@ -153,6 +153,9 @@ def build_person(v: dict, seed: int = 0) -> str:
     makeup = _pick(options.MAKEUP, v.get("makeup"), seed, "makeup")
     if makeup:
         subject = f"{subject}, {fix(makeup)}" if (hair or outfit) else f"{subject} {fix(makeup)}"
+    glasses = _pick(options.GLASSES, v.get("glasses"), seed, "glasses")
+    if glasses:
+        subject = f"{subject}, {fix(glasses)}" if (hair or outfit or makeup) else f"{subject} {fix(glasses)}"
     subject = subject.rstrip(",")
 
     rest = []

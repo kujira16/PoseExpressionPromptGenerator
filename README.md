@@ -75,6 +75,7 @@ CLIP Text Encode（テキスト入力）につないでください。
 | `outfit_text` | 衣装を自由に書く欄。書くとドロップダウンの代わりに使われます |
 | `hair_length` / `hair_style` / `hair_color` | 髪の長さ・髪型・髪色。「with long wavy black hair」「with long blonde hair tied in a ponytail」のようにつながります |
 | `makeup` | メイク（no makeup＝すっぴん、natural、heavy＝ケバめ など） |
+| `glasses` | 眼鏡（round frame＝丸いフレーム、thin metal frame＝細いメタルフレーム、rimless＝縁なし など） |
 
 ### カメラ・照明・その他
 

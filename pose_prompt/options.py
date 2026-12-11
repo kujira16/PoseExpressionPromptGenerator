@@ -228,3 +228,18 @@ MAKEUP = {
     "gothic": "with dark gothic makeup",
     "stage makeup": "with dramatic stage makeup",
 }
+
+GLASSES = {
+    "round frame": "wearing round-framed glasses",
+    "thin metal frame": "wearing thin metal-framed glasses",
+    "rimless": "wearing rimless glasses",
+    "half-rim": "wearing half-rim glasses",
+    "thick black frame": "wearing thick black-framed glasses",
+    "square frame": "wearing square-framed glasses",
+    "oval frame": "wearing oval-framed glasses",
+    "cat-eye frame": "wearing cat-eye glasses",
+    "red frame": "wearing red-framed glasses",
+    "tortoiseshell": "wearing tortoiseshell glasses",
+    "reading glasses": "wearing reading glasses perched low on her nose",
+    "sunglasses": "wearing dark sunglasses",
+}

@@ -82,6 +82,7 @@ def _hair_inputs(req: dict) -> None:
     req["hair_style"] = _combo(options.HAIR_STYLES)
     req["hair_color"] = _combo(options.HAIR_COLORS)
     req["makeup"] = _combo(options.MAKEUP)
+    req["glasses"] = _combo(options.GLASSES)
 
 
 class PoseExpressionPrompt:
