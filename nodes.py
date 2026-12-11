@@ -85,6 +85,11 @@ def _hair_inputs(req: dict) -> None:
     req["glasses"] = _combo(options.GLASSES)
     req["age"] = _combo(options.AGES)
     req["tan"] = _combo(options.TANS)
+    req["age_value"] = ("INT", {
+        "default": 0, "min": 0, "max": 100, "step": 1,
+        "tooltip": "Exact age in years. 0 = not used (the age dropdown is used). "
+                   "Overrides the age dropdown. Values under 18 become 18.",
+    })
 
 
 class PoseExpressionPrompt:

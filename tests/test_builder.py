@@ -229,5 +229,20 @@ class TanTest(unittest.TestCase):
                          "a woman with fair, untanned skin, wearing a traditional Japanese kimono")
 
 
+class AgeValueTest(unittest.TestCase):
+    def test_exact_age(self):
+        self.assertEqual(build_person({"age_value": 45, "age": "20s"}), "a 45-year-old woman")
+        self.assertEqual(build_person({"gender": "boy", "age_value": 30}), "a 30-year-old man")
+        self.assertEqual(build_person({"age_value": 82}), "an 82-year-old woman")
+
+    def test_zero_uses_dropdown_and_minimum(self):
+        self.assertEqual(build_person({"age_value": 0, "age": "50s"}), "a woman in her fifties")
+        self.assertEqual(build_person({"age_value": 12}), "an 18-year-old woman")
+
+    def test_custom_subject(self):
+        self.assertEqual(build_person({"subject": "Japanese woman", "age_value": 52}),
+                         "Japanese woman aged 52")
+
+
 if __name__ == "__main__":
     unittest.main()

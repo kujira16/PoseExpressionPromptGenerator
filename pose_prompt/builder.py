@@ -106,6 +106,22 @@ def describe_outfit(v: dict, seed: int = 0) -> str:
     return f"wearing {outfit} in {color}" if color else f"wearing {outfit}"
 
 
+def _article(n: int) -> str:
+    """'an' for numbers read with a vowel sound: 8, 11, 18, 80-89."""
+    return "an" if n in (8, 11, 18) or 80 <= n <= 89 else "a"
+
+
+def _age_years(value) -> int:
+    """age_value from the node: 0 = not used; otherwise 18 to 100."""
+    try:
+        n = int(value)
+    except (TypeError, ValueError):
+        return 0
+    if n <= 0:
+        return 0
+    return max(18, min(100, n))
+
+
 def build_person(v: dict, seed: int = 0) -> str:
     """Describe one person, without a final period.
 
@@ -115,13 +131,16 @@ def build_person(v: dict, seed: int = 0) -> str:
     noun, pronoun = options.GENDERS.get(v.get("gender", "woman"), options.GENDERS["woman"])
 
     age = _pick(options.AGES, v.get("age"), seed, "age")
+    age_years = _age_years(v.get("age_value"))
     subject = (v.get("subject") or "").strip().rstrip(".,")
     if not subject:
-        if age:
-            # Every age choice is an adult, so girl/boy become woman/man.
+        if age or age_years:
+            # Every age here is an adult, so girl/boy become woman/man.
             noun = {"girl": "woman", "boy": "man"}.get(noun, noun)
-        subject = f"a {noun}"
-    if age:
+        subject = f"{_article(age_years)} {age_years}-year-old {noun}" if age_years else f"a {noun}"
+    elif age_years:
+        subject = f"{subject} aged {age_years}"
+    if age and not age_years:
         subject = f"{subject} {re.sub(r'\bher\b', pronoun, age)}"
 
     pose_count = _clamp_count(v.get("pose_count", 1), MAX_POSES)
