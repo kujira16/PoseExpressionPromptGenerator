@@ -271,7 +271,7 @@ NOSE_PIERCINGS = {
     "nostril ring": "with a thin silver hoop ring piercing in one nostril",
     "both nostrils": "with small stud piercings in both nostrils",
     "double nostril": "with two small piercings side by side in one nostril",
-    "high nostril": "with a tiny jewel stud piercing high on the side of her nose",
+    "high nostril": "with a tiny jewel stud piercing in the upper curve of one nostril, just above the nostril crease, close to the tip of her nose",
     "septum ring": "with a silver septum ring piercing hanging from the center of her nose",
     "septum clicker": "with a thick gold septum clicker ring in the center of her nose",
     "bridge piercing": "with a small barbell piercing across the bridge of her nose between her eyes",
