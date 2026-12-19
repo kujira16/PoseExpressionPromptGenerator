@@ -93,13 +93,17 @@ def _hair_inputs(req: dict) -> None:
     # Takes the place of the removed nose_piercing so later widgets keep their slots.
     req["eye_color"] = _combo(options.EYE_COLORS)
     req["ethnicity"] = _combo(options.ETHNICITIES)
-    req["skin_texture"] = _combo(options.SKIN_TEXTURES)
 
 
 def _background_input(req):
     # Added at the end so workflows saved before this keep their values.
     req["background"] = _combo(options.BACKGROUNDS)
     req["quality"] = _combo(options.QUALITIES)
+
+
+def _skin_input(req):
+    # Added at the end so workflows saved before this keep their values.
+    req["skin_texture"] = _combo(options.SKIN_TEXTURES)
 
 
 class PoseExpressionPrompt:
@@ -123,6 +127,7 @@ class PoseExpressionPrompt:
         _outfit_inputs(req)
         _hair_inputs(req)
         _background_input(req)
+        _skin_input(req)
         return {"required": req}
 
     def build(self, seed=0, **kwargs):
@@ -145,6 +150,7 @@ class PoseExpressionPerson:
         _seed_input(req)
         _outfit_inputs(req)
         _hair_inputs(req)
+        _skin_input(req)
         return {"required": req}
 
     def build(self, seed=0, **kwargs):
