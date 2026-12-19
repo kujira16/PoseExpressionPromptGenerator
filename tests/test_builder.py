@@ -257,5 +257,28 @@ class PiercingTest(unittest.TestCase):
                          "a man with a tiny jewel stud piercing in the upper curve of one nostril, just above the nostril crease, close to the tip of his nose")
 
 
+class EthnicityTest(unittest.TestCase):
+    def test_before_noun_and_at_end(self):
+        v = {"ethnicity": "Japanese", "nose_piercing": "septum ring"}
+        self.assertEqual(build_person(v),
+                         "a Japanese woman with a silver septum ring piercing hanging from "
+                         "the center of her nose, with distinctly Japanese facial features")
+
+    def test_article_and_age(self):
+        self.assertTrue(build_person({"ethnicity": "Indian"}).startswith("an Indian woman"))
+        self.assertTrue(build_person({"ethnicity": "Korean", "age_value": 45})
+                        .startswith("a 45-year-old Korean woman"))
+        self.assertTrue(build_person({"ethnicity": "Thai", "gender": "girl", "age": "20s"})
+                        .startswith("a Thai woman in her twenties"))
+
+    def test_custom_subject(self):
+        self.assertEqual(build_person({"ethnicity": "Japanese", "subject": "office worker"}),
+                         "Japanese office worker, with distinctly Japanese facial features")
+
+    def test_back_view_skips_features(self):
+        out = build_person({"ethnicity": "Japanese", "body_direction": "back"})
+        self.assertNotIn("facial features", out)
+
+
 if __name__ == "__main__":
     unittest.main()

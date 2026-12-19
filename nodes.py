@@ -91,6 +91,7 @@ def _hair_inputs(req: dict) -> None:
                    "Overrides the age dropdown. Values under 18 become 18.",
     })
     req["nose_piercing"] = _combo(options.NOSE_PIERCINGS)
+    req["ethnicity"] = _combo(options.ETHNICITIES)
 
 
 class PoseExpressionPrompt:

@@ -132,12 +132,20 @@ def build_person(v: dict, seed: int = 0) -> str:
 
     age = _pick(options.AGES, v.get("age"), seed, "age")
     age_years = _age_years(v.get("age_value"))
+    ethnicity = _pick(options.ETHNICITIES, v.get("ethnicity"), seed, "ethnicity")
     subject = (v.get("subject") or "").strip().rstrip(".,")
     if not subject:
         if age or age_years:
             # Every age here is an adult, so girl/boy become woman/man.
             noun = {"girl": "woman", "boy": "man"}.get(noun, noun)
-        subject = f"{_article(age_years)} {age_years}-year-old {noun}" if age_years else f"a {noun}"
+        if ethnicity:
+            noun = f"{ethnicity} {noun}"
+        if age_years:
+            subject = f"{_article(age_years)} {age_years}-year-old {noun}"
+        else:
+            subject = f"{'an' if noun[0].lower() in 'aeiou' else 'a'} {noun}"
+    elif ethnicity:
+        subject = f"{ethnicity} {subject}"
     elif age_years:
         subject = f"{subject} aged {age_years}"
     if age and not age_years:
@@ -205,6 +213,10 @@ def build_person(v: dict, seed: int = 0) -> str:
     if not (back_view or away):
         rest += [p for p in (face, body) if p]
     rest = [fix(p) for p in rest]
+    if ethnicity and not (back_view or away):
+        # Repeat it at the end: long details such as piercings or outfits
+        # can otherwise pull the face toward another look.
+        rest.append(f"with distinctly {ethnicity} facial features")
     return ", ".join([subject, *rest])
 
 

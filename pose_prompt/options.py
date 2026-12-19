@@ -269,6 +269,39 @@ TANS = {
     "5 very dark tan": "with very dark, heavily sun-tanned skin",
 }
 
+# Label -> adjective. It goes before the noun ("a Japanese woman") and is
+# repeated at the end of the description so other details don't override it.
+ETHNICITIES = {
+    "Japanese": "Japanese",
+    "Korean": "Korean",
+    "Chinese": "Chinese",
+    "Taiwanese": "Taiwanese",
+    "Thai": "Thai",
+    "Vietnamese": "Vietnamese",
+    "Filipino": "Filipino",
+    "Indonesian": "Indonesian",
+    "Indian": "Indian",
+    "East Asian": "East Asian",
+    "Southeast Asian": "Southeast Asian",
+    "South Asian": "South Asian",
+    "Middle Eastern": "Middle Eastern",
+    "Turkish": "Turkish",
+    "African": "African",
+    "African American": "African American",
+    "White (Caucasian)": "Caucasian",
+    "Northern European": "Northern European",
+    "Eastern European": "Eastern European",
+    "French": "French",
+    "Italian": "Italian",
+    "Spanish": "Spanish",
+    "Russian": "Russian",
+    "American": "American",
+    "Latin American": "Latin American",
+    "Brazilian": "Brazilian",
+    "Mexican": "Mexican",
+    "mixed race": "mixed-race",
+}
+
 NOSE_PIERCINGS = {
     "nostril stud": "with a small silver stud piercing in one nostril",
     "nostril ring": "with a thin silver hoop ring piercing in one nostril",
