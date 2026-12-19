@@ -22,6 +22,7 @@ POSES = {
     "kneeling": "kneeling",
     "squatting": "squatting",
     "squat": "in a wide squat with toes pointed out",
+    "tiptoe wide squat": "in a deep wide squat with knees spread far apart, heels lifted high off the floor, balancing on the balls of her feet on tiptoe",
     "lying on back": "lying on back",
     "lying on side": "lying on side",
     "lying on stomach": "lying on stomach",
