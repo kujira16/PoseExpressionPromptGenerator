@@ -77,7 +77,8 @@ class BuildPromptTest(unittest.TestCase):
                     options.LIGHT_POSITIONS, options.LIGHT_QUALITIES,
                     options.OUTFITS, options.OUTFIT_COLORS, options.HAIR_LENGTHS,
                     options.HAIR_COLORS, options.HAIR_STYLES, options.MAKEUP,
-                    options.GLASSES, options.AGES, options.TANS):
+                    options.GLASSES, options.AGES, options.TANS,
+                    options.NOSE_PIERCINGS):
             self.assertNotIn("none", cat)
             self.assertNotIn("random", cat)
 
@@ -242,6 +243,18 @@ class AgeValueTest(unittest.TestCase):
     def test_custom_subject(self):
         self.assertEqual(build_person({"subject": "Japanese woman", "age_value": 52}),
                          "Japanese woman aged 52")
+
+
+class PiercingTest(unittest.TestCase):
+    def test_piercing_after_glasses(self):
+        v = {"glasses": "round frame", "nose_piercing": "septum ring"}
+        self.assertEqual(build_person(v),
+                         "a woman wearing round-framed glasses, with a silver septum ring "
+                         "piercing hanging from the center of her nose")
+
+    def test_piercing_alone_pronoun(self):
+        self.assertEqual(build_person({"gender": "man", "nose_piercing": "high nostril"}),
+                         "a man with a tiny jewel stud piercing high on the side of his nose")
 
 
 if __name__ == "__main__":

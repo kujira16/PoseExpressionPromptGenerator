@@ -185,6 +185,10 @@ def build_person(v: dict, seed: int = 0) -> str:
     glasses = _pick(options.GLASSES, v.get("glasses"), seed, "glasses")
     if glasses:
         subject = f"{subject}, {fix(glasses)}" if (hair or outfit or makeup) else f"{subject} {fix(glasses)}"
+    piercing = _pick(options.NOSE_PIERCINGS, v.get("nose_piercing"), seed, "nose_piercing")
+    if piercing:
+        joined = hair or outfit or makeup or glasses
+        subject = f"{subject}, {fix(piercing)}" if joined else f"{subject} {fix(piercing)}"
     subject = subject.rstrip(",")
 
     rest = []

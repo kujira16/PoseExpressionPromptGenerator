@@ -76,6 +76,7 @@ CLIP Text Encode（テキスト入力）につないでください。
 | `hair_length` / `hair_style` / `hair_color` | 髪の長さ・髪型・髪色。「with long wavy black hair」「with long blonde hair tied in a ponytail」のようにつながります |
 | `makeup` | メイク（no makeup＝すっぴん、natural、heavy＝ケバめ など） |
 | `glasses` | 眼鏡（round frame＝丸いフレーム、thin metal frame＝細いメタルフレーム、rimless＝縁なし など） |
+| `nose_piercing` | 鼻ピアス（nostril stud＝小鼻のスタッド、nostril ring＝小鼻のリング、septum ring＝セプタム など） |
 | `age` | 年齢（20s〜60s）。「a woman in her forties」のように主語の直後に入ります。girl / boy を選んでいても woman / man になります |
 | `age_value` | 年齢を数字で直接指定（0 = 使わない）。入れると `age` より優先され「a 45-year-old woman」のようになります。18未満は18になります |
 | `tan` | 日焼けの具合を5段階で（1 fair＝日焼けなし 〜 5 very dark tan＝真っ黒に日焼け） |

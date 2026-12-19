@@ -63,7 +63,6 @@ EXPRESSIONS = {
     "funny face": "making a ridiculous goofy face, sticking her tongue out to one side, one eye squeezed shut, nose scrunched up",
     "hyottoko": "twisting her puckered mouth far to one side of her face, one cheek puffed out, one eye shut tight and the other eye wide open",
     "octopus face": "puckering her lips far forward into a round tube like an octopus mouth, cheeks sucked in",
-    "nose hair doodle": "with a dense cluster of short black marker strokes drawn only on the skin just below her nostrils and above her upper lip, like thick nose hairs sticking out",
     "eyes rolled back": "with eyes rolled back, showing only the whites",
 }
 
@@ -265,4 +264,15 @@ TANS = {
     "3 medium tan": "with a healthy golden suntan",
     "4 deep tan": "with deeply tanned bronze skin",
     "5 very dark tan": "with very dark, heavily sun-tanned skin",
+}
+
+NOSE_PIERCINGS = {
+    "nostril stud": "with a small silver stud piercing in one nostril",
+    "nostril ring": "with a thin silver hoop ring piercing in one nostril",
+    "both nostrils": "with small stud piercings in both nostrils",
+    "double nostril": "with two small piercings side by side in one nostril",
+    "high nostril": "with a tiny jewel stud piercing high on the side of her nose",
+    "septum ring": "with a silver septum ring piercing hanging from the center of her nose",
+    "septum clicker": "with a thick gold septum clicker ring in the center of her nose",
+    "bridge piercing": "with a small barbell piercing across the bridge of her nose between her eyes",
 }
