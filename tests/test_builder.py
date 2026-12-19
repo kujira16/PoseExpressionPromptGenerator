@@ -250,11 +250,11 @@ class EyeColorTest(unittest.TestCase):
         v = {"hair_color": "black", "tan": "4.5 dark tan", "eye_color": "green"}
         self.assertEqual(build_person(v),
                          "a woman with black hair, with dark, heavily tanned brown skin, "
-                         "with green eyes")
+                         "with green irises")
 
     def test_eyes_alone(self):
         self.assertEqual(build_person({"eye_color": "blue", "glasses": "round frame"}),
-                         "a woman with blue eyes, wearing round-framed glasses")
+                         "a woman with blue irises, wearing round-framed glasses")
 
 
 class EthnicityTest(unittest.TestCase):
