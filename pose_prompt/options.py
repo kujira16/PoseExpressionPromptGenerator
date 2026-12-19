@@ -30,6 +30,8 @@ POSES = {
     "double peace": "making a double peace sign, holding up a V sign with both hands near her face",
     "arms raised": "raising both arms",
     "stretching": "stretching arms overhead",
+    "muscle pose": "flexing both biceps in a bodybuilder's double-arm muscle pose",
+    "chest out": "raising her upper body upright and puffing her chest out proudly, shoulders pulled back",
     "hands behind head": "clasping both hands behind her head with fingers interlaced, elbows pointing out to the sides",
     "hand on chin": "resting chin on hand",
     "looking back": "looking back over shoulder",
