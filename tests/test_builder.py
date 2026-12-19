@@ -78,7 +78,7 @@ class BuildPromptTest(unittest.TestCase):
                     options.OUTFITS, options.OUTFIT_COLORS, options.HAIR_LENGTHS,
                     options.HAIR_COLORS, options.HAIR_STYLES, options.MAKEUP,
                     options.GLASSES, options.AGES, options.TANS,
-                    options.EYE_COLORS):
+                    options.EYE_COLORS, options.BACKGROUNDS):
             self.assertNotIn("none", cat)
             self.assertNotIn("random", cat)
 
@@ -278,6 +278,18 @@ class EthnicityTest(unittest.TestCase):
     def test_back_view_skips_features(self):
         out = build_person({"ethnicity": "Japanese", "body_direction": "back"})
         self.assertNotIn("facial features", out)
+
+
+class BackgroundTest(unittest.TestCase):
+    def test_background_after_person(self):
+        out = build_prompt({"background": "kitchen", "shot": "full body"})
+        self.assertEqual(out, "A woman. Set in a home kitchen with counters and cabinets. "
+                              "Full body shot.")
+
+    def test_background_multi(self):
+        out = build_multi_prompt([("a woman", "left"), ("a man", "right")],
+                                 {"background": "beach"})
+        self.assertIn("Set on a sandy beach with the ocean behind.", out)
 
 
 if __name__ == "__main__":

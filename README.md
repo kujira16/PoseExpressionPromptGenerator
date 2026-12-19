@@ -89,7 +89,8 @@ CLIP Text Encode（テキスト入力）につないでください。
 | `shot` | 写す範囲（close-up、full body など） |
 | `angle` | 撮る高さ・角度（low angle、high angle など） |
 | `light_1_position` / `light_1_quality`〜 | 光の位置と光の質。ライトごとに1文になります |
-| `extra` | 背景や画風など、最後に付け足したい文 |
+| `background` | 背景（living room＝リビング、bedroom＝寝室、kitchen＝キッチン、beach＝海辺 など）。人物の後に「Set in a cozy living room ….」の1文が入ります |
+| `extra` | 画風など、最後に付け足したい文。背景を自由に書きたいときもここへ |
 
 ## 複数人物
 
@@ -98,7 +99,7 @@ CLIP Text Encode（テキスト入力）につないでください。
 1. 「Pose & Expression Person」を人数分（最大4人）追加し、それぞれポーズ・表情・衣装を選びます。
 2. 「Multi-Person Prompt」を追加し、各 Person の `person` 出力を `person_1`〜`person_4` につなぎます。
 3. Multi-Person Prompt で、各人物の位置（`position_1`〜`4`：left / center / right / foreground / background / none）と、
-   カメラ・照明・`extra` を選びます。カメラと照明は画像全体で共通です。
+   カメラ・照明・`background`・`extra` を選びます。カメラ・照明・背景は画像全体で共通です。
 4. Multi-Person Prompt の `prompt` 出力を CLIP Text Encode につなぎます。
 
 出力例：

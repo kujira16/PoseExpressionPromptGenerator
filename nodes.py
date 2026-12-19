@@ -95,6 +95,11 @@ def _hair_inputs(req: dict) -> None:
     req["ethnicity"] = _combo(options.ETHNICITIES)
 
 
+def _background_input(req):
+    # Added at the end so workflows saved before this keep their values.
+    req["background"] = _combo(options.BACKGROUNDS)
+
+
 class PoseExpressionPrompt:
     """One person: pose, expression, face/body direction, camera, lighting."""
 
@@ -115,6 +120,7 @@ class PoseExpressionPrompt:
         _seed_input(req)
         _outfit_inputs(req)
         _hair_inputs(req)
+        _background_input(req)
         return {"required": req}
 
     def build(self, seed=0, **kwargs):
@@ -169,6 +175,7 @@ class MultiPersonPrompt:
             })
         _scene_inputs(req)
         _seed_input(req)
+        _background_input(req)
         return {"required": req, "optional": opt}
 
     def build(self, seed=0, **kwargs):

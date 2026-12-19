@@ -227,6 +227,9 @@ def build_scene(v: dict, seed: int = 0) -> list[str]:
     extra.
     """
     sentences = []
+    background = _pick(options.BACKGROUNDS, v.get("background"), seed, "background")
+    if background:
+        sentences.append(_sentence(f"Set {background}"))
     shot = _pick(options.SHOTS, v.get("shot"), seed, "shot")
     angle = _pick(options.ANGLES, v.get("angle"), seed, "angle")
     if shot and angle:

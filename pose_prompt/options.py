@@ -318,3 +318,30 @@ EYE_COLORS = {
     "golden": "with golden yellow irises",
     "heterochromia": "with heterochromia, one blue iris and one brown iris",
 }
+
+# Label -> place with its preposition. Used as "Set <place>." after the people.
+BACKGROUNDS = {
+    "living room": "in a cozy living room with a sofa and a coffee table",
+    "bedroom": "in a bedroom with a neatly made bed",
+    "kitchen": "in a home kitchen with counters and cabinets",
+    "bathroom": "in a clean bathroom with a mirror and white tiles",
+    "Japanese room (washitsu)": "in a traditional Japanese tatami room with shoji screens",
+    "office": "in a modern office with desks and computers",
+    "classroom": "in a classroom with desks and a blackboard",
+    "cafe": "in a cozy cafe with wooden tables",
+    "restaurant": "in a restaurant dining room",
+    "bar": "in a dimly lit bar with a counter and shelves of bottles",
+    "gym": "in a fitness gym with exercise machines",
+    "photo studio (plain)": "in a photo studio with a plain seamless backdrop",
+    "city street": "on a busy city street",
+    "park": "in a green park with trees and grass",
+    "beach": "on a sandy beach with the ocean behind",
+    "pool side": "by an outdoor swimming pool",
+    "forest": "in a forest with tall trees",
+    "mountain": "in the mountains",
+    "flower field": "in a field full of flowers",
+    "shrine / temple": "on the grounds of a Japanese shrine",
+    "train station": "on a train station platform",
+    "rooftop": "on a city rooftop with the skyline behind",
+    "night city": "in a city at night with glowing neon lights",
+}
