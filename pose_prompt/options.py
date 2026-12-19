@@ -33,6 +33,9 @@ POSES = {
     "muscle pose": "flexing both biceps in a bodybuilder's double-arm muscle pose",
     "chest out": "raising her upper body upright and puffing her chest out proudly, shoulders pulled back",
     "hands behind head": "clasping both hands behind her head with fingers interlaced, elbows pointing out to the sides",
+    "fitness model pose": "in a female bodybuilder's front pose, both arms raised out to the sides and bent at right angles at the elbows, forearms pointing straight up, fingers of both hands spread wide open",
+    "on all fours": "on all fours on the floor, supporting herself on her hands and knees",
+    "bending to the floor": "standing with her legs straight and bending forward at the waist, both palms flat on the floor in front of her feet",
     "hand on chin": "resting chin on hand",
     "looking back": "looking back over shoulder",
 }
