@@ -254,7 +254,7 @@ class PiercingTest(unittest.TestCase):
 
     def test_piercing_alone_pronoun(self):
         self.assertEqual(build_person({"gender": "man", "nose_piercing": "high nostril"}),
-                         "a man with a tiny jewel stud piercing high on the side of his nose")
+                         "a man with a tiny jewel stud piercing in the upper curve of one nostril, just above the nostril crease, close to the tip of his nose")
 
 
 if __name__ == "__main__":
