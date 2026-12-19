@@ -184,6 +184,10 @@ def build_person(v: dict, seed: int = 0) -> str:
     if tan:
         subject = f"{subject}, {tan}" if hair else f"{subject} {tan}"
         hair = hair or tan  # later parts join with a comma from here on
+    eyes = _pick(options.EYE_COLORS, v.get("eye_color"), seed, "eye_color")
+    if eyes:
+        subject = f"{subject}, {eyes}" if hair else f"{subject} {eyes}"
+        hair = hair or eyes
     outfit = describe_outfit(v, seed)
     if outfit:
         subject = f"{subject}, {outfit}" if hair else f"{subject} {outfit}"
@@ -193,10 +197,6 @@ def build_person(v: dict, seed: int = 0) -> str:
     glasses = _pick(options.GLASSES, v.get("glasses"), seed, "glasses")
     if glasses:
         subject = f"{subject}, {fix(glasses)}" if (hair or outfit or makeup) else f"{subject} {fix(glasses)}"
-    piercing = _pick(options.NOSE_PIERCINGS, v.get("nose_piercing"), seed, "nose_piercing")
-    if piercing:
-        joined = hair or outfit or makeup or glasses
-        subject = f"{subject}, {fix(piercing)}" if joined else f"{subject} {fix(piercing)}"
     subject = subject.rstrip(",")
 
     rest = []
@@ -214,7 +214,7 @@ def build_person(v: dict, seed: int = 0) -> str:
         rest += [p for p in (face, body) if p]
     rest = [fix(p) for p in rest]
     if ethnicity and not (back_view or away):
-        # Repeat it at the end: long details such as piercings or outfits
+        # Repeat it at the end: long details such as outfits or makeup
         # can otherwise pull the face toward another look.
         rest.append(f"with distinctly {ethnicity} facial features")
     return ", ".join([subject, *rest])

@@ -90,7 +90,8 @@ def _hair_inputs(req: dict) -> None:
         "tooltip": "Exact age in years. 0 = not used (the age dropdown is used). "
                    "Overrides the age dropdown. Values under 18 become 18.",
     })
-    req["nose_piercing"] = _combo(options.NOSE_PIERCINGS)
+    # Takes the place of the removed nose_piercing so later widgets keep their slots.
+    req["eye_color"] = _combo(options.EYE_COLORS)
     req["ethnicity"] = _combo(options.ETHNICITIES)
 
 

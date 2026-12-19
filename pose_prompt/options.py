@@ -266,6 +266,7 @@ TANS = {
     "2 light tan": "with lightly sun-kissed skin",
     "3 medium tan": "with a healthy golden suntan",
     "4 deep tan": "with deeply tanned bronze skin",
+    "4.5 dark tan": "with dark, heavily tanned brown skin",
     "5 very dark tan": "with very dark, heavily sun-tanned skin",
 }
 
@@ -302,13 +303,18 @@ ETHNICITIES = {
     "mixed race": "mixed-race",
 }
 
-NOSE_PIERCINGS = {
-    "nostril stud": "with a small silver stud piercing in one nostril",
-    "nostril ring": "with a thin silver hoop ring piercing in one nostril",
-    "both nostrils": "with small stud piercings in both nostrils",
-    "double nostril": "with two small piercings side by side in one nostril",
-    "high nostril": "with a tiny jewel stud piercing in the upper curve of one nostril, just above the nostril crease, close to the tip of her nose",
-    "septum ring": "with a silver septum ring piercing hanging from the center of her nose",
-    "septum clicker": "with a thick gold septum clicker ring in the center of her nose",
-    "bridge piercing": "with a small barbell piercing across the bridge of her nose between her eyes",
+EYE_COLORS = {
+    "dark brown": "with dark brown eyes",
+    "light brown": "with light brown eyes",
+    "hazel": "with hazel eyes",
+    "amber": "with amber eyes",
+    "green": "with green eyes",
+    "blue": "with blue eyes",
+    "light blue": "with pale light blue eyes",
+    "gray": "with gray eyes",
+    "black": "with very dark, nearly black eyes",
+    "violet": "with violet eyes",
+    "red": "with red eyes",
+    "golden": "with golden yellow eyes",
+    "heterochromia": "with heterochromia, one blue eye and one brown eye",
 }
