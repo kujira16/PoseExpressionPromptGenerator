@@ -197,6 +197,10 @@ def build_person(v: dict, seed: int = 0) -> str:
     glasses = _pick(options.GLASSES, v.get("glasses"), seed, "glasses")
     if glasses:
         subject = f"{subject}, {fix(glasses)}" if (hair or outfit or makeup) else f"{subject} {fix(glasses)}"
+    skin = _pick(options.SKIN_TEXTURES, v.get("skin_texture"), seed, "skin_texture")
+    if skin:
+        joined = hair or outfit or makeup or glasses
+        subject = f"{subject}, {fix(skin)}" if joined else f"{subject} {fix(skin)}"
     subject = subject.rstrip(",")
 
     rest = []
@@ -253,6 +257,9 @@ def build_scene(v: dict, seed: int = 0) -> list[str]:
     extra = (v.get("extra") or "").strip()
     if extra:
         sentences.append(_sentence(extra))
+    quality = _pick(options.QUALITIES, v.get("quality"), seed, "quality")
+    if quality:
+        sentences.append(_sentence(quality))
     return sentences
 
 

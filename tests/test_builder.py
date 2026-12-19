@@ -78,7 +78,8 @@ class BuildPromptTest(unittest.TestCase):
                     options.OUTFITS, options.OUTFIT_COLORS, options.HAIR_LENGTHS,
                     options.HAIR_COLORS, options.HAIR_STYLES, options.MAKEUP,
                     options.GLASSES, options.AGES, options.TANS,
-                    options.EYE_COLORS, options.BACKGROUNDS):
+                    options.EYE_COLORS, options.BACKGROUNDS,
+                    options.SKIN_TEXTURES, options.QUALITIES):
             self.assertNotIn("none", cat)
             self.assertNotIn("random", cat)
 
@@ -290,6 +291,18 @@ class BackgroundTest(unittest.TestCase):
         out = build_multi_prompt([("a woman", "left"), ("a man", "right")],
                                  {"background": "beach"})
         self.assertIn("Set on a sandy beach with the ocean behind.", out)
+
+
+class SkinQualityTest(unittest.TestCase):
+    def test_skin_after_glasses(self):
+        v = {"gender": "man", "glasses": "round frame", "skin_texture": "smooth (soft wrinkles)"}
+        self.assertEqual(build_person(v),
+                         "a man wearing round-framed glasses, with smooth skin, "
+                         "his wrinkles softened and barely visible")
+
+    def test_quality_last(self):
+        out = build_prompt({"shot": "full body", "extra": "Soft colors", "quality": "raw photo + 8k"})
+        self.assertTrue(out.endswith("Soft colors. RAW photo, 8k resolution, ultra detailed, sharp focus."))
 
 
 if __name__ == "__main__":

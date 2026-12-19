@@ -80,6 +80,7 @@ CLIP Text Encode（テキスト入力）につないでください。
 | `eye_color` | 瞳の色（dark brown、hazel、green、blue、gray、heterochromia＝オッドアイ など） |
 | `age` | 年齢（20s〜60s）。「a woman in her forties」のように主語の直後に入ります。girl / boy を選んでいても woman / man になります |
 | `age_value` | 年齢を数字で直接指定（0 = 使わない）。入れると `age` より優先され「a 45-year-old woman」のようになります。18未満は18になります |
+| `skin_texture` | 肌の質感（natural＝自然、smooth (soft wrinkles)＝シワが目立たない、flawless＝つるつる、freckles＝そばかす など） |
 | `tan` | 日焼けの具合を6段階で（1 fair＝日焼けなし 〜 4.5 dark tan 〜 5 very dark tan＝真っ黒に日焼け） |
 
 ### カメラ・照明・その他
@@ -90,6 +91,7 @@ CLIP Text Encode（テキスト入力）につないでください。
 | `angle` | 撮る高さ・角度（low angle、high angle など） |
 | `light_1_position` / `light_1_quality`〜 | 光の位置と光の質。ライトごとに1文になります |
 | `background` | 背景（living room＝リビング、bedroom＝寝室、kitchen＝キッチン、beach＝海辺 など）。人物の後に「Set in a cozy living room ….」の1文が入ります |
+| `quality` | 画像の品質（raw photo、8k resolution、raw photo + 8k、DSLR 50mm、film photo など）。プロンプトの最後に入ります |
 | `extra` | 画風など、最後に付け足したい文。背景を自由に書きたいときもここへ |
 
 ## 複数人物

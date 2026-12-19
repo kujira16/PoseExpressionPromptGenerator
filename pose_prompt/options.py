@@ -353,3 +353,27 @@ BACKGROUNDS = {
     "rooftop": "on a city rooftop with the skyline behind",
     "night city": "in a city at night with glowing neon lights",
 }
+
+# Label -> phrase on the person, after glasses.
+SKIN_TEXTURES = {
+    "natural": "with natural skin texture and visible pores",
+    "detailed realistic": "with highly detailed realistic skin, fine pores and fine lines",
+    "smooth (soft wrinkles)": "with smooth skin, her wrinkles softened and barely visible",
+    "flawless": "with flawless, smooth, porcelain-like skin",
+    "dewy glow": "with dewy, glowing skin",
+    "matte": "with soft matte skin",
+    "freckles": "with light freckles across her cheeks and nose",
+    "sweaty": "with skin glistening with sweat",
+}
+
+# Label -> phrase. Added as the last sentence of the prompt.
+QUALITIES = {
+    "raw photo": "RAW photo, unedited, true-to-life colors",
+    "8k resolution": "8k resolution, ultra detailed",
+    "raw photo + 8k": "RAW photo, 8k resolution, ultra detailed, sharp focus",
+    "high quality photo": "high quality professional photograph, sharp focus",
+    "DSLR 50mm": "shot on a DSLR camera with a 50mm lens, shallow depth of field",
+    "film photo": "35mm film photograph with natural film grain",
+    "magazine": "editorial magazine photograph, professional retouching",
+    "smartphone snapshot": "casual smartphone snapshot",
+}
