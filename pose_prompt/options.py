@@ -60,10 +60,10 @@ EXPRESSIONS = {
     "eyes wide open": "with her eyes opened as wide as possible, eyelids stretched open, the whites visible all around the irises",
     "smitten leer": "leering with a goofy, lovestruck grin, cheeks flushed, eyes droopy and dreamy",
     "mouth wide open (tall)": "shouting with her mouth wide open, jaw dropped",
-    "funny face": "making a silly funny face, scrunching up her features comically",
-    "hyottoko": "pulling a hyottoko face, puckering her lips and pushing them out to one side, one eye squinting, cheeks puffed",
+    "funny face": "making a ridiculous goofy face, sticking her tongue out to one side, one eye squeezed shut, nose scrunched up",
+    "hyottoko": "twisting her puckered mouth far to one side of her face, one cheek puffed out, one eye shut tight and the other eye wide open",
     "octopus face": "puckering her lips far forward into a round tube like an octopus mouth, cheeks sucked in",
-    "nose hair doodle": "with a comical black marker doodle of nose hairs drawn under her nose",
+    "nose hair doodle": "with a dense cluster of short black marker strokes drawn only on the skin just below her nostrils and above her upper lip, like thick nose hairs sticking out",
     "eyes rolled back": "with eyes rolled back, showing only the whites",
 }
 
