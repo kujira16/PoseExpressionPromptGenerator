@@ -33,7 +33,7 @@ POSES = {
     "stretching": "stretching arms overhead",
     "muscle pose": "flexing both biceps in a bodybuilder's double-arm muscle pose",
     "chest out": "raising her upper body upright and puffing her chest out proudly, shoulders pulled back",
-    "hands behind head": "clasping both hands behind her head with fingers interlaced, elbows pointing out to the sides",
+    "hands behind head": "with both hands tucked behind her head, the hands fully hidden behind her head and hair, elbows bent and pointing out to the sides",
     "on all fours": "on all fours on the floor, supporting herself on her hands and knees",
     "bending to the floor": "standing with her legs straight and bending forward at the waist, both palms flat on the floor in front of her feet",
     "hand on chin": "resting chin on hand",
