@@ -104,6 +104,7 @@ def _background_input(req):
 def _skin_input(req):
     # Added at the end so workflows saved before this keep their values.
     req["skin_texture"] = _combo(options.SKIN_TEXTURES)
+    req["skin_color"] = _combo(options.SKIN_COLORS)
 
 
 class PoseExpressionPrompt:

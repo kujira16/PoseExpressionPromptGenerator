@@ -377,4 +377,24 @@ QUALITIES = {
     "film photo": "35mm film photograph with natural film grain",
     "magazine": "editorial magazine photograph, professional retouching",
     "smartphone snapshot": "casual smartphone snapshot",
+    "polaroid": "vintage Polaroid instant photo with a white frame, soft faded colors",
+    "black and white": "black and white photograph, monochrome",
+    "nostalgic": "nostalgic photo with warm faded colors and soft film grain",
+    "1970s": "1970s vintage photograph, warm faded film colors, retro look",
+    "1980s": "1980s photograph, slightly saturated film colors, retro 80s look",
+}
+
+# Label -> phrase on the person, after hair (before tan).
+SKIN_COLORS = {
+    "porcelain": "with porcelain-pale skin",
+    "fair": "with fair skin",
+    "light": "with light skin",
+    "light beige": "with light beige skin",
+    "warm beige": "with warm beige skin",
+    "olive": "with olive skin",
+    "medium": "with medium skin tone",
+    "golden brown": "with golden brown skin",
+    "brown": "with brown skin",
+    "dark brown": "with dark brown skin",
+    "deep": "with deep, very dark skin",
 }

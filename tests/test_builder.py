@@ -79,7 +79,7 @@ class BuildPromptTest(unittest.TestCase):
                     options.HAIR_COLORS, options.HAIR_STYLES, options.MAKEUP,
                     options.GLASSES, options.AGES, options.TANS,
                     options.EYE_COLORS, options.BACKGROUNDS,
-                    options.SKIN_TEXTURES, options.QUALITIES):
+                    options.SKIN_TEXTURES, options.QUALITIES, options.SKIN_COLORS):
             self.assertNotIn("none", cat)
             self.assertNotIn("random", cat)
 
@@ -303,6 +303,16 @@ class SkinQualityTest(unittest.TestCase):
     def test_quality_last(self):
         out = build_prompt({"shot": "full body", "extra": "Soft colors", "quality": "raw photo + 8k"})
         self.assertTrue(out.endswith("Soft colors. RAW photo, 8k resolution, ultra detailed, sharp focus."))
+
+
+class SkinColorTest(unittest.TestCase):
+    def test_skin_color_after_hair(self):
+        v = {"hair_color": "black", "skin_color": "olive", "eye_color": "green"}
+        self.assertEqual(build_person(v),
+                         "a woman with black hair, with olive skin, with green irises")
+
+    def test_skin_color_alone(self):
+        self.assertEqual(build_person({"skin_color": "fair"}), "a woman with fair skin")
 
 
 if __name__ == "__main__":
