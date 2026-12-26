@@ -29,6 +29,7 @@ POSES = {
     "waving": "waving one hand",
     "peace sign": "making a peace sign",
     "double peace": "making a double peace sign, holding up a V sign with both hands near her face",
+    "heart hands": "making a heart shape with both hands in front of her chest, thumbs touching at the bottom and curved fingers meeting at the top",
     "arms raised": "raising both arms",
     "stretching": "stretching arms overhead",
     "muscle pose": "flexing both biceps in a bodybuilder's double-arm muscle pose",
