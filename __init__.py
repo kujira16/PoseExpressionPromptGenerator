@@ -1,4 +1,10 @@
-from .nodes import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS
+from . import nodes, region_nodes
+
+NODE_CLASS_MAPPINGS = {**nodes.NODE_CLASS_MAPPINGS, **region_nodes.NODE_CLASS_MAPPINGS}
+NODE_DISPLAY_NAME_MAPPINGS = {
+    **nodes.NODE_DISPLAY_NAME_MAPPINGS,
+    **region_nodes.NODE_DISPLAY_NAME_MAPPINGS,
+}
 
 WEB_DIRECTORY = "./web"
 

@@ -30,15 +30,16 @@ ZIP で入れた場合は、フォルダを新しいものに入れ替えてく�
 
 ## サンプルワークフロー
 
-左のサイドバーの「Templates」を開くと、カスタムノードの欄に次の2つが入っています
+左のサイドバーの「Templates」を開くと、カスタムノードの欄に次の3つが入っています
 （`example_workflows` フォルダの JSON を ComfyUI の画面にドラッグ＆ドロップしても開けます）。
 
 | ファイル | 内容 |
 | --- | --- |
 | `single_person.json` | 1人用ノード → Preview as Text |
 | `two_people.json` | Person ノード2つ → Multi-Person Prompt → Preview as Text |
+| `partial_edit.json` | 読み込んだ画像の、塗った部分だけを Krea 2 Turbo で描き直す（[画像の一部を編集する](#画像の一部を編集する)） |
 
-サンプルは文を確認するためのものです。画像を作るときは、`prompt` 出力をいつもの Krea のワークフローの
+上の2つは文を確認するためのものです。画像を作るときは、`prompt` 出力をいつもの Krea のワークフローの
 CLIP Text Encode（テキスト入力）につないでください。
 
 ## ノード一覧
@@ -48,8 +49,10 @@ CLIP Text Encode（テキスト入力）につないでください。
 | Pose & Expression Prompt | 1人の画像用。人物・カメラ・照明をまとめて1つのノードで指定します |
 | Pose & Expression Person | 複数人物用の1人分。`person` 出力を Multi-Person Prompt につなぎます |
 | Multi-Person Prompt | Person ノードを最大4人分まとめ、位置・カメラ・照明を加えて1つの文にします |
+| Crop Edit Area | 画像の塗った部分を、周りごと切り出して拡大します |
+| Paste Edit Area | 描き直した部分を元の画像に戻します |
 
-ノードはキャンバスをダブルクリックして名前で検索すると追加できます（カテゴリは `prompt/pose & expression`）。
+ノードはキャンバスをダブルクリックして名前で検索すると追加できます（カテゴリは `prompt/pose & expression`、画像編集用の2つは `image/partial edit`）。
 
 ## 使い方
 
@@ -112,6 +115,38 @@ CLIP Text Encode（テキスト入力）につないでください。
 - 2人以上に衣装を指定すると「Each person wears a different outfit.」が自動で入り、服が似通いにくくなります。
 - 人物どうしのやりとり（「they are holding hands」など）は `extra` に書いてください。
 - Person ノードの `text` 出力からは、その人物だけの文が出ます。
+
+## 画像の一部を編集する
+
+![部分編集のワークフロー](docs/partial_edit.png)
+
+読み込んだ画像のうち、塗った部分だけを Krea 2 Turbo で描き直します。塗っていない部分は元の画像のまま残ります
+（塗った部分のふちは、なじませるために `grow` と `feather` の分だけ外側まで変わります）。
+追加のモデルや、ほかのカスタムノードは必要ありません。
+
+1. Templates から `partial_edit` を開き、左の3つの Load ノードで、いつも使っている Krea 2 Turbo のファイルを選びます。
+2. Load Image で画像を選びます。
+3. Load Image の画像を右クリックして「Open in MaskEditor」を開き、変えたい部分を少し広めに塗って保存します。
+4. Pose & Expression Prompt で、**塗った部分に描きたい内容**を選びます。変えない項目は `none` のままにします。
+   人物以外を描くときは、`subject` に「a red ceramic vase with white flowers」のように書きます。
+5. 実行します。
+
+いちばん効くのは KSampler の `denoise` です。最初は 0.85 で試してください。
+
+| 結果 | 直し方 |
+| --- | --- |
+| あまり変わらない | `denoise` を 0.9〜1.0 に上げる |
+| 変わりすぎる・別人になる | `denoise` を 0.6〜0.75 に下げる。表情を変えるときは、顔全体ではなく口や目だけを塗る |
+| 周りとなじまない・境目が見える | `surroundings` か `feather` を上げる |
+
+Crop Edit Area の設定：
+
+| 欄 | 内容 |
+| --- | --- |
+| `grow` | 塗った部分を外側に広げる幅（元画像のピクセル数） |
+| `feather` | ふちをぼかして、なじませる幅（元画像のピクセル数） |
+| `surroundings` | 周りをどこまでモデルに見せるか。2.0 なら塗った部分の縦横2倍の範囲 |
+| `working_size` | 描き直すときの大きさ。1024 なら約 1024×1024。大きいほど細かく、遅くなり、VRAM も多く使います |
 
 ## プロンプトを確認するには
 
