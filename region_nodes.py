@@ -7,6 +7,49 @@ REGION_TYPE = "EDIT_REGION"
 UNPAINTED_ERROR = "show an error"
 UNPAINTED_WHOLE = "edit the whole picture"
 
+NOT_FOUND_MESSAGE = (
+    "画像の中に「{area}」が見つかりませんでした。SAM3 Detect の threshold を 0.3 くらいに下げるか、"
+    "Edit Instruction の area に別の言葉を英語で書くか、Load Image で範囲を塗ってください。\n"
+    "'{area}' was not found in the picture. Lower 'threshold' in SAM3 Detect, write another word "
+    "in 'area' of Edit Instruction, or paint the area in Load Image."
+)
+
+
+class ChooseEditArea:
+    """Uses the painted area if there is one, otherwise the detected one."""
+
+    CATEGORY = "image/partial edit"
+    RETURN_TYPES = ("MASK",)
+    RETURN_NAMES = ("mask",)
+    FUNCTION = "choose"
+    DESCRIPTION = (
+        "Decides which part is edited: what you painted, or else what SAM3 Detect found. "
+        "The mask is empty (= whole picture) when nothing is painted and 'area' is empty."
+    )
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {
+            "painted": ("MASK", {"tooltip": "The mask of Load Image."}),
+            "area": ("STRING", {"forceInput": True, "tooltip": "'area' of Edit Instruction."}),
+            # Lazy: SAM 3 only runs when its result is needed.
+            "detected": ("MASK", {"lazy": True, "tooltip": "'masks' of SAM3 Detect."}),
+        }}
+
+    @staticmethod
+    def _needs_detection(painted, area):
+        return bool(area.strip()) and not (painted > 0.5).any()
+
+    def check_lazy_status(self, painted, area, detected=None):
+        return ["detected"] if detected is None and self._needs_detection(painted, area) else []
+
+    def choose(self, painted, area, detected=None):
+        if not self._needs_detection(painted, area):
+            return (painted,)
+        if not (detected > 0.5).any():
+            raise ValueError(NOT_FOUND_MESSAGE.format(area=area))
+        return (detected,)
+
 
 class CropEditArea:
     """Cuts out the painted area with its surroundings, enlarged for the model."""
@@ -81,10 +124,12 @@ class PasteEditArea:
 
 
 NODE_CLASS_MAPPINGS = {
+    "ChooseEditArea": ChooseEditArea,
     "CropEditArea": CropEditArea,
     "PasteEditArea": PasteEditArea,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
+    "ChooseEditArea": "Choose Edit Area",
     "CropEditArea": "Crop Edit Area",
     "PasteEditArea": "Paste Edit Area",
 }

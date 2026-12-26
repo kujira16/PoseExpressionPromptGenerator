@@ -15,6 +15,7 @@ from .pose_prompt.builder import (
     describe_outfit,
     build_prompt,
     choices,
+    edit_area,
 )
 
 PERSON_TYPE = "POSE_PERSON"
@@ -208,12 +209,13 @@ class EditInstruction:
     """What to change in a loaded picture, for instruction-based edit models."""
 
     CATEGORY = "prompt/pose & expression"
-    RETURN_TYPES = ("STRING",)
-    RETURN_NAMES = ("instruction",)
+    RETURN_TYPES = ("STRING", "STRING")
+    RETURN_NAMES = ("instruction", "area")
     FUNCTION = "build"
     DESCRIPTION = (
         "Turns dropdowns into an edit instruction such as 'Give the woman long black hair.' "
-        "For the Krea 2 Identity Edit LoRAs: connect it to 'prompt' of Krea2EditGroundedEncode."
+        "For the Krea 2 Identity Edit LoRAs: connect it to 'prompt' of Krea2EditGroundedEncode. "
+        "'area' names the part that changes (face, hair, ...) so SAM3 Detect can find it."
     )
 
     @classmethod
@@ -255,13 +257,19 @@ class EditInstruction:
             }),
         }
         _seed_input(req)
+        # Added at the end so workflows saved before this keep their values.
+        req["area"] = ("STRING", {
+            "default": "",
+            "tooltip": "What to look for in the picture, in English, e.g. 'cup' or 'face, hair'. "
+                       "Empty = decided from the items chosen above.",
+        })
         return {"required": req}
 
     def build(self, seed=0, **kwargs):
         text = build_instruction(kwargs, seed)
         if not text:
             raise ValueError(NO_CHANGE_MESSAGE)
-        return (text,)
+        return (text, edit_area(kwargs))
 
 
 NODE_CLASS_MAPPINGS = {

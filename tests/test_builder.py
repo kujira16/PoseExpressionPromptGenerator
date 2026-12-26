@@ -5,7 +5,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from pose_prompt import options  # noqa: E402
-from pose_prompt.builder import build_instruction, build_multi_prompt, build_person, build_prompt, choices  # noqa: E402
+from pose_prompt.builder import build_instruction, build_multi_prompt, build_person, build_prompt, choices, edit_area  # noqa: E402
 
 
 class BuildPromptTest(unittest.TestCase):
@@ -356,6 +356,21 @@ class EditInstructionTest(unittest.TestCase):
                 text = build_instruction({"gender": "man", slot: label, "keep_rest": False})
                 self.assertRegex(text, r"^(Show|Give) the man (?!with with).+\.$")
                 self.assertNotRegex(text, r"\bher\b|  |Give the man with")
+
+
+class EditAreaTest(unittest.TestCase):
+    def test_follows_the_chosen_items(self):
+        self.assertEqual(edit_area({"expression": "big smile", "makeup": "none"}), "face")
+        self.assertEqual(edit_area({"expression": "big smile", "hair_color": "black"}), "face, hair")
+        self.assertEqual(edit_area({"outfit_text": "a red coat"}), "clothes:4, arm:2, leg:2")
+        self.assertEqual(edit_area({"expression": "random", "hair_length": "long"}), "person")
+
+    def test_wide_edits_use_the_whole_picture(self):
+        self.assertEqual(edit_area({"expression": "big smile", "background": "kitchen"}), "")
+        self.assertEqual(edit_area({"instruction": "Remove the cup."}), "")
+
+    def test_own_words_win(self):
+        self.assertEqual(edit_area({"instruction": "Remove the cup.", "area": " cup "}), "cup")
 
 
 if __name__ == "__main__":

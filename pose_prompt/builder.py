@@ -358,3 +358,40 @@ def build_instruction(v: dict, seed: int = 0) -> str:
     if v.get("keep_rest", True):
         changes.append("Keep everything else exactly the same")
     return " ".join(_sentence(c) for c in changes)
+
+
+# Which part of the picture each edit touches, as search words for SAM 3
+# ("clothes:4" = up to four pieces). Edits not listed here (pose, background,
+# lighting, free instructions) can affect the whole picture.
+_EDIT_AREAS = {
+    "expression": ["face"],
+    "makeup": ["face"],
+    "glasses": ["face"],
+    "eye_color": ["face"],
+    "skin_texture": ["face"],
+    "face_direction": ["face", "hair"],
+    "hair_color": ["hair"],
+    # New hair can fall over the shoulders, so the old hair is not enough.
+    "hair_length": ["person"],
+    "hair_style": ["person"],
+    "outfit": ["clothes:4", "arm:2", "leg:2"],
+    "outfit_text": ["clothes:4", "arm:2", "leg:2"],
+    "tan": ["person"],
+}
+_WHOLE_PICTURE_EDITS = (
+    "instruction", "pose", "body_direction", "background", "light_position", "light_quality",
+)
+
+
+def edit_area(v: dict) -> str:
+    """Search words for the part build_instruction changes. Empty = whole picture."""
+    def chosen(slot: str) -> bool:
+        return (v.get(slot) or "").strip() not in ("", NONE)
+
+    own = (v.get("area") or "").strip()
+    if own:
+        return own
+    if any(chosen(slot) for slot in _WHOLE_PICTURE_EDITS):
+        return ""
+    areas = _unique([a for slot, words in _EDIT_AREAS.items() if chosen(slot) for a in words])
+    return "person" if "person" in areas else ", ".join(areas)

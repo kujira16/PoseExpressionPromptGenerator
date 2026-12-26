@@ -22,6 +22,8 @@ def widgets(node_class):
     """(name, spec) of each widget, with the control ComfyUI adds after a seed."""
     inputs = node_class.INPUT_TYPES()
     for name, spec in {**inputs["required"], **inputs.get("optional", {})}.items():
+        if len(spec) > 1 and spec[1].get("forceInput"):
+            continue
         if isinstance(spec[0], list) or spec[0] in WIDGET_TYPES:
             yield name, spec
             if name == "seed":
@@ -63,6 +65,30 @@ class WorkflowTest(unittest.TestCase):
                     self.assertIn(link, out["links"])
                     self.assertEqual(into["link"], link)
                     self.assertTrue(into["type"] == "*" or into["type"] == out["type"])
+
+
+class ChooseEditAreaTest(unittest.TestCase):
+    def setUp(self):
+        import torch
+        self.node = pack.NODE_CLASS_MAPPINGS["ChooseEditArea"]()
+        self.empty = torch.zeros(1, 64, 64)
+        self.full = torch.ones(1, 64, 64)
+
+    def test_painted_area_wins_without_detection(self):
+        self.assertEqual(self.node.check_lazy_status(self.full, "face"), [])
+        self.assertIs(self.node.choose(self.full, "face")[0], self.full)
+
+    def test_no_area_means_whole_picture(self):
+        self.assertEqual(self.node.check_lazy_status(self.empty, ""), [])
+        self.assertIs(self.node.choose(self.empty, "")[0], self.empty)
+
+    def test_detection_is_used(self):
+        self.assertEqual(self.node.check_lazy_status(self.empty, "face"), ["detected"])
+        self.assertIs(self.node.choose(self.empty, "face", self.full)[0], self.full)
+
+    def test_nothing_found_explains(self):
+        with self.assertRaisesRegex(ValueError, "face"):
+            self.node.choose(self.empty, "face", self.empty)
 
 
 if __name__ == "__main__":

@@ -30,7 +30,7 @@ ZIP で入れた場合は、フォルダを新しいものに入れ替えてく�
 
 ## サンプルワークフロー
 
-左のサイドバーの「Templates」を開くと、カスタムノードの欄に次の4つが入っています
+左のサイドバーの「Templates」を開くと、カスタムノードの欄に次の5つが入っています
 （`example_workflows` フォルダの JSON を ComfyUI の画面にドラッグ＆ドロップしても開けます）。
 
 | ファイル | 内容 |
@@ -39,6 +39,7 @@ ZIP で入れた場合は、フォルダを新しいものに入れ替えてく�
 | `two_people.json` | Person ノード2つ → Multi-Person Prompt → Preview as Text |
 | `partial_edit.json` | 読み込んだ画像の、塗った部分だけを Krea 2 Turbo で描き直す（[画像の一部を編集する](#画像の一部を編集する)） |
 | `partial_edit_lora.json` | 同じことを、Krea 2 Identity Edit の LoRA と指示文で行う（[LoRA を使って編集する](#lora-を使って編集する)） |
+| `partial_edit_auto.json` | LoRA 版と同じ編集を、範囲を塗らずに行う（[塗らずに編集する](#塗らずに編集する)） |
 
 上の2つは文を確認するためのものです。画像を作るときは、`prompt` 出力をいつもの Krea のワークフローの
 CLIP Text Encode（テキスト入力）につないでください。
@@ -52,6 +53,7 @@ CLIP Text Encode（テキスト入力）につないでください。
 | Multi-Person Prompt | Person ノードを最大4人分まとめ、位置・カメラ・照明を加えて1つの文にします |
 | Crop Edit Area | 画像の塗った部分を、周りごと切り出して拡大します |
 | Edit Instruction | 変えたい項目を選ぶと「Give the woman long black hair.」のような編集の指示文を出力します。編集用 LoRA 向けです |
+| Choose Edit Area | 塗った範囲があればそれを、なければ自動で見つけた範囲を使います |
 | Paste Edit Area | 描き直した部分を元の画像に戻します |
 
 ノードはキャンバスをダブルクリックして名前で検索すると追加できます（カテゴリは `prompt/pose & expression`、画像編集用の2つは `image/partial edit`）。
@@ -182,6 +184,28 @@ Crop Edit Area の設定：
 
 読み込む画像は実在の人物かもしれないため、Edit Instruction の衣装には水着を入れていません。
 他人の写真を編集するときは、本人の許可を得てください。
+
+### 塗らずに編集する
+
+`partial_edit_auto` は、変えたい場所を SAM 3 が自動で見つけるワークフローです。LoRA 版の準備に加えて、
+[sam3.1_multiplex_fp16.safetensors](https://huggingface.co/Comfy-Org/sam3.1/tree/main/checkpoints)（約1.6GB）を
+`ComfyUI/models/checkpoints` に入れてください。SAM 3 用のカスタムノードは不要です（ComfyUI 本体に入っています）。
+
+Load Image で画像を選び、Edit Instruction で変えたい項目を選んで実行するだけです。範囲は次のように決まります。
+
+| 選んだ項目 | 編集される範囲 |
+| --- | --- |
+| 表情・メイク・眼鏡・瞳の色・肌の質感 | 顔 |
+| 顔の向き | 顔と髪 |
+| 髪色 | 髪 |
+| 髪の長さ・髪型・日焼け | 人物全体 |
+| 衣装 | 服・腕・脚 |
+| ポーズ・体の向き・背景・照明・`instruction` | 画像全体 |
+
+- 自分で決めるときは `area` に英語で書きます（例：`cup`、`left hand`）。`cup, plate` のように複数も書けます。
+- 1つの言葉につき見つけるのは1か所です。複数見つけたいときは `cup:3` のように数を付けます。
+- Load Image で範囲を塗ると、塗った範囲が優先されます。
+- 「見つかりませんでした」と出たら、SAM3 Detect の `threshold` を 0.3 くらいに下げてください。
 
 ## プロンプトを確認するには
 
