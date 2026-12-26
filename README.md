@@ -30,7 +30,7 @@ ZIP で入れた場合は、フォルダを新しいものに入れ替えてく�
 
 ## サンプルワークフロー
 
-左のサイドバーの「Templates」を開くと、カスタムノードの欄に次の3つが入っています
+左のサイドバーの「Templates」を開くと、カスタムノードの欄に次の4つが入っています
 （`example_workflows` フォルダの JSON を ComfyUI の画面にドラッグ＆ドロップしても開けます）。
 
 | ファイル | 内容 |
@@ -38,6 +38,7 @@ ZIP で入れた場合は、フォルダを新しいものに入れ替えてく�
 | `single_person.json` | 1人用ノード → Preview as Text |
 | `two_people.json` | Person ノード2つ → Multi-Person Prompt → Preview as Text |
 | `partial_edit.json` | 読み込んだ画像の、塗った部分だけを Krea 2 Turbo で描き直す（[画像の一部を編集する](#画像の一部を編集する)） |
+| `partial_edit_lora.json` | 同じことを、Krea 2 Identity Edit の LoRA と指示文で行う（[LoRA を使って編集する](#lora-を使って編集する)） |
 
 上の2つは文を確認するためのものです。画像を作るときは、`prompt` 出力をいつもの Krea のワークフローの
 CLIP Text Encode（テキスト入力）につないでください。
@@ -50,6 +51,7 @@ CLIP Text Encode（テキスト入力）につないでください。
 | Pose & Expression Person | 複数人物用の1人分。`person` 出力を Multi-Person Prompt につなぎます |
 | Multi-Person Prompt | Person ノードを最大4人分まとめ、位置・カメラ・照明を加えて1つの文にします |
 | Crop Edit Area | 画像の塗った部分を、周りごと切り出して拡大します |
+| Edit Instruction | 変えたい項目を選ぶと「Give the woman long black hair.」のような編集の指示文を出力します。編集用 LoRA 向けです |
 | Paste Edit Area | 描き直した部分を元の画像に戻します |
 
 ノードはキャンバスをダブルクリックして名前で検索すると追加できます（カテゴリは `prompt/pose & expression`、画像編集用の2つは `image/partial edit`）。
@@ -147,6 +149,39 @@ Crop Edit Area の設定：
 | `feather` | ふちをぼかして、なじませる幅（元画像のピクセル数） |
 | `surroundings` | 周りをどこまでモデルに見せるか。2.0 なら塗った部分の縦横2倍の範囲 |
 | `working_size` | 描き直すときの大きさ。1024 なら約 1024×1024。大きいほど細かく、遅くなり、VRAM も多く使います |
+| `if_unpainted` | 何も塗っていないときの動作。`show an error`＝エラーで知らせる、`edit the whole picture`＝画像全体を対象にする |
+
+### LoRA を使って編集する
+
+`partial_edit_lora` は、[Krea 2 Identity Edit](https://huggingface.co/conradlocke/krea2-identity-edit) の LoRA で編集するワークフローです。
+モデルが元の画像を見ながら描き直すので、上の `partial_edit` よりも本人らしさを保ちやすい方法です。
+
+準備（最初に1回だけ）：
+
+1. ComfyUI-Manager で `comfyui-krea2edit`（2.0.0 以降）を入れます。手動なら `custom_nodes` で
+   `git clone https://github.com/lbouaraba/comfyui-krea2edit` を実行します。
+2. LoRA を配布ページから入手し、`ComfyUI/models/loras` に入れます。
+
+| LoRA | 向いている用途 |
+| --- | --- |
+| `krea2_general_edit_v2` | 表情・髪・服・背景などの部分編集（おすすめ） |
+| `krea2_identity_edit_v2` | 同じ人物を別の場面やポーズで描き直す |
+| `krea2_identity_edit_v1_2` | 旧版。1つで両方に使えます |
+
+容量の小さい `_r128`、`_r64` 版も使えます。LoRA は個人・非商用なら無料で、商用利用には作者の許可が必要です。
+
+使い方は `partial_edit` とほぼ同じですが、Edit Instruction では「描きたい内容」ではなく**変えたい項目だけ**を選びます。
+選択肢にない編集は `instruction` に英語で書きます（例：`Remove the cup from the table.`）。
+何も塗らなければ画像全体が対象になります。大きな画像は縮小して描き直すので、画質を保つには範囲を塗ってください。
+
+| 結果 | 直し方 |
+| --- | --- |
+| 指示どおりに変わらない | Krea2 Edit (source patch) の `ref_boost` を 4 から 2 や 1 に下げる。塗る範囲を広げる |
+| 顔が似ない | `ref_boost` を 6 くらいに上げる。`grounding_px` を 1024 にする |
+| 物や人が消えない | モデルを Krea 2 **Raw** にして、KSampler を `steps` 20、`cfg` 3 にする |
+
+読み込む画像は実在の人物かもしれないため、Edit Instruction の衣装には水着を入れていません。
+他人の写真を編集するときは、本人の許可を得てください。
 
 ## プロンプトを確認するには
 

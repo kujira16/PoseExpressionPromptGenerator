@@ -94,12 +94,12 @@ def describe_hair(v: dict, seed: int = 0) -> str:
     return f"{text} {after}" if after else text
 
 
-def describe_outfit(v: dict, seed: int = 0) -> str:
+def describe_outfit(v: dict, seed: int = 0, outfits: dict = options.OUTFITS) -> str:
     """ "wearing ..." from outfit_text, or outfit + outfit_color. Empty if none."""
     text = (v.get("outfit_text") or "").strip().rstrip(".,")
     if text:
         return text if text.lower().startswith("wearing ") else f"wearing {text}"
-    outfit = _pick(options.OUTFITS, v.get("outfit"), seed, "outfit")
+    outfit = _pick(outfits, v.get("outfit"), seed, "outfit")
     if not outfit:
         return ""
     color = _pick(options.OUTFIT_COLORS, v.get("outfit_color"), seed, "outfit_color")
@@ -292,3 +292,69 @@ def build_multi_prompt(
         else:
             sentences.append(_sentence(text))
     return " ".join([*sentences, *build_scene(v, seed)])
+
+
+def build_instruction(v: dict, seed: int = 0) -> str:
+    """Tell an edit model what to change in a loaded picture.
+
+    The other builders describe a whole picture; this one gives orders, one
+    sentence per change ("Give the woman long black hair."). Empty if nothing
+    is chosen.
+    """
+    noun, pronoun = options.GENDERS.get(v.get("gender", "woman"), options.GENDERS["woman"])
+    who = (v.get("subject") or "").strip().rstrip(".,") or f"the {noun}"
+
+    def pick(category: dict, slot: str) -> str:
+        phrase = _pick(category, v.get(slot), seed, slot) or ""
+        return re.sub(r"\bher\b", pronoun, phrase)
+
+    def as_detail(phrase: str) -> str:
+        # "her face turned left" -> "with her face turned left"
+        return f"with {phrase}" if phrase.startswith(f"{pronoun} ") else phrase
+
+    changes = []
+    own = (v.get("instruction") or "").strip()
+    if own:
+        changes.append(own)
+
+    look = [as_detail(p) for p in (
+        pick(options.EXPRESSIONS, "expression"),
+        pick(options.POSES, "pose"),
+        pick(options.FACE_DIRECTIONS, "face_direction"),
+        pick(options.BODY_DIRECTIONS, "body_direction"),
+    ) if p]
+    if look:
+        changes.append(f"Show {who} {', '.join(look)}")
+
+    outfit = describe_outfit(v, seed, options.EDIT_OUTFITS)
+    if outfit:
+        changes.append(f"Change what {who} is wearing to {outfit[len('wearing '):]}")
+    glasses = pick(options.EDIT_GLASSES, "glasses")
+    if glasses:
+        changes.append(f"Show {who} {glasses}")
+
+    for phrase in (
+        describe_hair(v, seed),
+        pick(options.MAKEUP, "makeup"),
+        pick(options.EYE_COLORS, "eye_color"),
+        pick(options.TANS, "tan"),
+        pick(options.SKIN_TEXTURES, "skin_texture"),
+    ):
+        if phrase:
+            changes.append(f"Give {who} {phrase.removeprefix('with ')}")
+
+    background = pick(options.BACKGROUNDS, "background")
+    if background:
+        changes.append(f"Change the background so that {who} is {background}")
+
+    quality = pick(options.LIGHT_QUALITIES, "light_quality")
+    position = pick(options.LIGHT_POSITIONS, "light_position")
+    if quality or position:
+        light = quality[:1].lower() + quality[1:] if quality else "light"
+        changes.append(f"Change the lighting to {light} {position}")
+
+    if not changes:
+        return ""
+    if v.get("keep_rest", True):
+        changes.append("Keep everything else exactly the same")
+    return " ".join(_sentence(c) for c in changes)

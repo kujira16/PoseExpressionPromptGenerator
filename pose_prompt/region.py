@@ -91,12 +91,18 @@ def _resize(image, height, width):
     return out.movedim(1, -1).clamp(0, 1)
 
 
-def crop_region(image, mask, grow=16, feather=16, surroundings=2.0, side=1024):
-    """Return (cropped image, mask for sampling, data for paste_region)."""
+def crop_region(image, mask, grow=16, feather=16, surroundings=2.0, side=1024,
+                allow_unpainted=False):
+    """Return (cropped image, mask for sampling, data for paste_region).
+
+    With allow_unpainted, an empty mask selects the whole picture.
+    """
     height, width = image.shape[1:3]
     painted = _fit_mask(mask, height, width)
     if not painted.any():
-        raise ValueError(EMPTY_MASK_MESSAGE)
+        if not allow_unpainted:
+            raise ValueError(EMPTY_MASK_MESSAGE)
+        painted = torch.ones_like(painted)
 
     blend = _soften(_grow(painted, grow), feather)
     # Everything that is pasted back, even faintly, has to be redrawn.

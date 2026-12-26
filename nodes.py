@@ -9,6 +9,7 @@ from .pose_prompt.builder import (
     MAX_POSES,
     NONE,
     POSITIONS,
+    build_instruction,
     build_multi_prompt,
     build_person,
     describe_outfit,
@@ -17,6 +18,11 @@ from .pose_prompt.builder import (
 )
 
 PERSON_TYPE = "POSE_PERSON"
+
+NO_CHANGE_MESSAGE = (
+    "Edit Instruction で変更する内容が選ばれていません。1つ以上選ぶか、instruction に英語で書いてください。\n"
+    "Nothing to change is chosen in Edit Instruction. Pick at least one item or write an instruction."
+)
 
 
 def _combo(category: dict, tooltip: str = ""):
@@ -198,13 +204,75 @@ class MultiPersonPrompt:
         return (build_multi_prompt(people, kwargs, seed, distinct_outfits=outfits >= 2),)
 
 
+class EditInstruction:
+    """What to change in a loaded picture, for instruction-based edit models."""
+
+    CATEGORY = "prompt/pose & expression"
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("instruction",)
+    FUNCTION = "build"
+    DESCRIPTION = (
+        "Turns dropdowns into an edit instruction such as 'Give the woman long black hair.' "
+        "For the Krea 2 Identity Edit LoRAs: connect it to 'prompt' of Krea2EditGroundedEncode."
+    )
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        req = {
+            "instruction": ("STRING", {
+                "default": "", "multiline": True,
+                "placeholder": "Free instruction in English (optional), e.g. Remove the cup from the table.",
+                "tooltip": "Your own instruction in English. Goes first.",
+            }),
+            "gender": (["woman", "man", "person"], {"default": "woman"}),
+            "subject": ("STRING", {
+                "default": "",
+                "tooltip": "Who to change when several people are visible, e.g. 'the woman on the left'. "
+                           "Empty = 'the woman' etc.",
+            }),
+            "expression": _combo(options.EXPRESSIONS),
+            "pose": _combo(options.POSES),
+            "face_direction": _combo(options.FACE_DIRECTIONS),
+            "body_direction": _combo(options.BODY_DIRECTIONS),
+            "hair_length": _combo(options.HAIR_LENGTHS),
+            "hair_style": _combo(options.HAIR_STYLES),
+            "hair_color": _combo(options.HAIR_COLORS),
+            "outfit": _combo(options.EDIT_OUTFITS),
+            "outfit_color": _combo(options.OUTFIT_COLORS, "Used together with outfit."),
+            "outfit_text": ("STRING", {
+                "default": "", "tooltip": "Your own outfit in English. Replaces the dropdowns.",
+            }),
+            "makeup": _combo(options.MAKEUP),
+            "glasses": _combo(options.EDIT_GLASSES),
+            "eye_color": _combo(options.EYE_COLORS),
+            "tan": _combo(options.TANS),
+            "skin_texture": _combo(options.SKIN_TEXTURES),
+            "background": _combo(options.BACKGROUNDS),
+            "light_position": _combo(options.LIGHT_POSITIONS),
+            "light_quality": _combo(options.LIGHT_QUALITIES),
+            "keep_rest": ("BOOLEAN", {
+                "default": True, "tooltip": "Adds 'Keep everything else exactly the same.'",
+            }),
+        }
+        _seed_input(req)
+        return {"required": req}
+
+    def build(self, seed=0, **kwargs):
+        text = build_instruction(kwargs, seed)
+        if not text:
+            raise ValueError(NO_CHANGE_MESSAGE)
+        return (text,)
+
+
 NODE_CLASS_MAPPINGS = {
     "PoseExpressionPrompt": PoseExpressionPrompt,
     "PoseExpressionPerson": PoseExpressionPerson,
     "MultiPersonPrompt": MultiPersonPrompt,
+    "EditInstruction": EditInstruction,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
     "PoseExpressionPrompt": "Pose & Expression Prompt",
     "PoseExpressionPerson": "Pose & Expression Person",
     "MultiPersonPrompt": "Multi-Person Prompt",
+    "EditInstruction": "Edit Instruction",
 }

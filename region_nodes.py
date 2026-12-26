@@ -4,6 +4,9 @@ from .pose_prompt.region import crop_region, paste_region
 
 REGION_TYPE = "EDIT_REGION"
 
+UNPAINTED_ERROR = "show an error"
+UNPAINTED_WHOLE = "edit the whole picture"
+
 
 class CropEditArea:
     """Cuts out the painted area with its surroundings, enlarged for the model."""
@@ -42,10 +45,16 @@ class CropEditArea:
                 "tooltip": "Size the cut-out is redrawn at. 1024 = about 1024 x 1024 pixels. "
                            "Larger is finer, but slower and needs more VRAM.",
             }),
+            "if_unpainted": ([UNPAINTED_ERROR, UNPAINTED_WHOLE], {
+                "default": UNPAINTED_ERROR,
+                "tooltip": "What to do when nothing is painted.",
+            }),
         }}
 
-    def crop(self, image, mask, grow, feather, surroundings, working_size):
-        return crop_region(image, mask, grow, feather, surroundings, working_size)
+    def crop(self, image, mask, grow, feather, surroundings, working_size,
+             if_unpainted=UNPAINTED_ERROR):
+        return crop_region(image, mask, grow, feather, surroundings, working_size,
+                           allow_unpainted=if_unpainted == UNPAINTED_WHOLE)
 
 
 class PasteEditArea:

@@ -5,7 +5,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from pose_prompt import options  # noqa: E402
-from pose_prompt.builder import build_multi_prompt, build_person, build_prompt, choices  # noqa: E402
+from pose_prompt.builder import build_instruction, build_multi_prompt, build_person, build_prompt, choices  # noqa: E402
 
 
 class BuildPromptTest(unittest.TestCase):
@@ -313,6 +313,49 @@ class SkinColorTest(unittest.TestCase):
 
     def test_skin_color_alone(self):
         self.assertEqual(build_person({"skin_color": "fair"}), "a woman with fair skin")
+
+
+class EditInstructionTest(unittest.TestCase):
+    KEEP = " Keep everything else exactly the same."
+
+    def test_nothing_chosen_is_empty(self):
+        self.assertEqual(build_instruction({"gender": "woman", "expression": "none"}), "")
+
+    def test_expression_and_direction(self):
+        v = {"gender": "man", "expression": "big smile", "face_direction": "turned slightly left"}
+        self.assertEqual(build_instruction(v),
+                         "Show the man with a big bright smile, with his face turned slightly "
+                         "toward the left of the frame." + self.KEEP)
+
+    def test_one_sentence_per_change(self):
+        v = {"subject": "the woman on the left", "hair_length": "long", "hair_color": "black",
+             "outfit": "knit sweater", "outfit_color": "red", "glasses": "no glasses (remove)",
+             "eye_color": "green", "background": "kitchen", "light_quality": "soft",
+             "keep_rest": False}
+        self.assertEqual(build_instruction(v),
+                         "Change what the woman on the left is wearing to a knit sweater in red. "
+                         "Show the woman on the left without glasses. "
+                         "Give the woman on the left long black hair. "
+                         "Give the woman on the left green irises. "
+                         "Change the background so that the woman on the left is in a home kitchen "
+                         "with counters and cabinets. Change the lighting to soft diffused light.")
+
+    def test_own_instruction_goes_first(self):
+        v = {"instruction": "Remove the cup from the table", "light_position": "left side"}
+        self.assertEqual(build_instruction(v),
+                         "Remove the cup from the table. Change the lighting to light coming "
+                         "from the left side of the frame." + self.KEEP)
+
+    def test_every_label_makes_a_clean_sentence(self):
+        for slot, category in (("expression", options.EXPRESSIONS), ("pose", options.POSES),
+                               ("makeup", options.MAKEUP), ("glasses", options.EDIT_GLASSES),
+                               ("tan", options.TANS), ("hair_style", options.HAIR_STYLES),
+                               ("skin_texture", options.SKIN_TEXTURES),
+                               ("eye_color", options.EYE_COLORS)):
+            for label in category:
+                text = build_instruction({"gender": "man", slot: label, "keep_rest": False})
+                self.assertRegex(text, r"^(Show|Give) the man (?!with with).+\.$")
+                self.assertNotRegex(text, r"\bher\b|  |Give the man with")
 
 
 if __name__ == "__main__":

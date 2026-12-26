@@ -397,3 +397,10 @@ SKIN_COLORS = {
     "dark brown": "with dark brown skin",
     "deep": "with deep, very dark skin",
 }
+
+# For editing a loaded picture: also offers taking glasses off.
+EDIT_GLASSES = {"no glasses (remove)": "without glasses", **GLASSES}
+
+# Outfits offered for editing a loaded picture. It may show a real person, so
+# swimwear is left out.
+EDIT_OUTFITS = {label: text for label, text in OUTFITS.items() if label != "swimsuit"}

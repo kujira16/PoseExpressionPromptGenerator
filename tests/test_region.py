@@ -72,6 +72,12 @@ class RegionTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "MaskEditor"):
             crop_region(picture(), torch.zeros(1, 64, 64))
 
+    def test_empty_mask_can_mean_the_whole_picture(self):
+        crop, mask, region = crop_region(picture(), torch.zeros(1, 64, 64), allow_unpainted=True)
+        self.assertEqual(region["box"], (0, 600, 0, 800))
+        self.assertTrue((mask == 1).all())
+        self.assertLess(paste_region(region, torch.zeros_like(crop)).max().item(), 0.01)
+
 
 if __name__ == "__main__":
     unittest.main()
