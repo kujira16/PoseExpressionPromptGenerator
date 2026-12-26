@@ -91,7 +91,7 @@ class MultiPersonTest(unittest.TestCase):
         self.assertEqual(a, "a woman, with a big bright smile, standing upright")
         out = build_multi_prompt(
             [(a, "left"), (b, "right")],
-            {"shot": "full body", "light_count": 1, "light_1_quality": "golden hour",
+            {"shot": "medium shot", "light_count": 1, "light_1_quality": "golden hour",
              "extra": "they are in a park"},
         )
         self.assertEqual(
@@ -100,7 +100,7 @@ class MultiPersonTest(unittest.TestCase):
             "On the left of the frame, a woman, with a big bright smile, standing upright. "
             "On the right of the frame, a man, sitting on a chair, "
             "his body angled three-quarters toward the left of the frame. "
-            "Full body shot. Warm golden-hour sunlight. They are in a park.",
+            "Medium shot. Warm golden-hour sunlight. They are in a park.",
         )
 
     def test_single_person_no_count_and_no_position(self):
@@ -283,9 +283,9 @@ class EthnicityTest(unittest.TestCase):
 
 class BackgroundTest(unittest.TestCase):
     def test_background_after_person(self):
-        out = build_prompt({"background": "kitchen", "shot": "full body"})
+        out = build_prompt({"background": "kitchen", "shot": "medium shot"})
         self.assertEqual(out, "A woman. Set in a home kitchen with counters and cabinets. "
-                              "Full body shot.")
+                              "Medium shot.")
 
     def test_background_multi(self):
         out = build_multi_prompt([("a woman", "left"), ("a man", "right")],
@@ -371,6 +371,24 @@ class EditAreaTest(unittest.TestCase):
 
     def test_own_words_win(self):
         self.assertEqual(edit_area({"instruction": "Remove the cup.", "area": " cup "}), "cup")
+
+
+class FullLengthShotTest(unittest.TestCase):
+    def test_opens_the_prompt(self):
+        for shot in ("full body", "wide shot"):
+            out = build_prompt({"shot": shot, "angle": "low angle", "expression_1": "big smile"})
+            self.assertTrue(out.startswith(options.SHOTS[shot] + ". A woman, "), out)
+            self.assertTrue(out.endswith("above the head and below the feet. Shot from a low angle."), out)
+            self.assertEqual(out.count(options.SHOTS[shot]), 1)
+
+    def test_covers_everyone(self):
+        out = build_multi_prompt([("a woman", "left"), ("a man", "right")], {"shot": "wide shot"})
+        self.assertTrue(out.startswith("Wide full-length shot"), out)
+        self.assertIn("every person's whole body from head to toe", out)
+
+    def test_other_shots_stay_after_the_person(self):
+        self.assertEqual(build_prompt({"shot": "bust shot", "angle": "low angle"}),
+                         "A woman. Bust shot from a low angle.")
 
 
 if __name__ == "__main__":

@@ -98,9 +98,15 @@ SHOTS = {
     "bust shot": "Bust shot",
     "medium shot": "Medium shot",
     "cowboy shot": "Cowboy shot",
-    "full body": "Full body shot",
-    "wide shot": "Wide shot showing the surroundings",
+    "full body": "Full-length shot showing the whole body from head to toe, both feet inside the frame",
+    "wide shot": "Wide full-length shot taken from a distance, showing the whole body from head to toe, "
+                 "both feet inside the frame, with plenty of the surroundings visible",
 }
+
+# These open the prompt: said after the person, they lose to the details of
+# the face and the picture gets cropped at the knees or waist.
+FULL_LENGTH_SHOTS = (SHOTS["full body"], SHOTS["wide shot"])
+FULL_LENGTH_REMINDER = "There is empty space above the head and below the feet"
 
 ANGLES = {
     "eye level": "from eye level",

@@ -228,8 +228,17 @@ def build_person(v: dict, seed: int = 0) -> str:
     return ", ".join([subject, *rest])
 
 
+def _full_length_shot(v: dict, seed: int) -> str:
+    """The shot phrase if it shows the whole body, else empty."""
+    shot = _pick(options.SHOTS, v.get("shot"), seed, "shot")
+    return shot if shot in options.FULL_LENGTH_SHOTS else ""
+
+
 def build_scene(v: dict, seed: int = 0) -> list[str]:
     """Camera, lighting and extra text as sentences.
+
+    Full-length shots are not named here: they open the prompt instead (see
+    build_prompt), and only a reminder follows the people.
 
     Uses shot, angle, light_count, light_1_position, light_1_quality, ...,
     extra.
@@ -240,6 +249,9 @@ def build_scene(v: dict, seed: int = 0) -> list[str]:
         sentences.append(_sentence(f"Set {background}"))
     shot = _pick(options.SHOTS, v.get("shot"), seed, "shot")
     angle = _pick(options.ANGLES, v.get("angle"), seed, "angle")
+    if _full_length_shot(v, seed):
+        sentences.append(_sentence(options.FULL_LENGTH_REMINDER))
+        shot = None
     if shot and angle:
         sentences.append(_sentence(f"{shot} {angle}"))
     elif shot:
@@ -269,7 +281,8 @@ def build_scene(v: dict, seed: int = 0) -> list[str]:
 
 def build_prompt(v: dict, seed: int = 0) -> str:
     """One person plus camera, lighting and extra text."""
-    return " ".join([_sentence(build_person(v, seed)), *build_scene(v, seed)])
+    sentences = [_full_length_shot(v, seed), build_person(v, seed), *build_scene(v, seed)]
+    return " ".join(_sentence(s) for s in sentences if s)
 
 
 def build_multi_prompt(
@@ -281,6 +294,11 @@ def build_multi_prompt(
     key of POSITIONS or "none".
     """
     sentences = []
+    shot = _full_length_shot(v, seed)
+    if shot:
+        if len(people) >= 2:
+            shot = shot.replace("the whole body", "every person's whole body")
+        sentences.append(_sentence(shot))
     if len(people) >= 2:
         sentences.append(f"{_COUNT_WORDS.get(len(people), str(len(people)))} people in the frame.")
         if distinct_outfits:

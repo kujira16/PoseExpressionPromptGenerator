@@ -95,7 +95,7 @@ CLIP Text Encode（テキスト入力）につないでください。
 
 | 欄 | 内容 |
 | --- | --- |
-| `shot` | 写す範囲（close-up、full body など） |
+| `shot` | 写す範囲（close-up、full body など）。`full body` と `wide shot` は頭からつま先までが入るように、文の先頭に入ります。縦長の画像サイズにすると、より確実です |
 | `angle` | 撮る高さ・角度（low angle、high angle など） |
 | `light_1_position` / `light_1_quality`〜 | 光の位置と光の質。ライトごとに1文になります |
 | `background` | 背景（living room＝リビング、bedroom＝寝室、kitchen＝キッチン、beach＝海辺 など）。人物の後に「Set in a cozy living room ….」の1文が入ります |
